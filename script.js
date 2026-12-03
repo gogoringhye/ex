@@ -1,6 +1,7 @@
 document.documentElement.classList.add("js");
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const signalPortfolioReady = () => window.dispatchEvent(new Event("portfolio:ready"));
 const loader = document.querySelector("#loader");
 if (loader) {
   const rootElement = document.documentElement;
@@ -51,6 +52,7 @@ if (loader) {
       if (reduceMotion) {
         loader.remove();
         rootElement.classList.remove("is-loading");
+        signalPortfolioReady();
         return;
       }
 
@@ -58,6 +60,7 @@ if (loader) {
       window.setTimeout(() => {
         loader.remove();
         rootElement.classList.remove("is-loading");
+        signalPortfolioReady();
       }, 850);
     }, reduceMotion ? 1400 : 2000);
   };
@@ -335,6 +338,445 @@ if (hero && heroVisual && finePointer.matches && !reduceMotion) {
   });
 }
 
+const heroInner = hero?.querySelector(".hero__inner");
+const traceCanvas = heroInner?.querySelector(".hero-traces");
+if (heroInner && traceCanvas) {
+  const traceFeedback = window.heroTraceFeedback;
+  if (!Array.isArray(traceFeedback) || traceFeedback.length === 0) {
+    throw new Error("Hero trace feedback data is missing.");
+  }
+
+  const traceContext = traceCanvas.getContext("2d");
+  if (!traceContext) throw new Error("Hero trace canvas is unavailable.");
+
+  const tracePointer = { x: 0, y: 0, active: false, lastMove: 0, vx: 0, vy: 0 };
+  const traceBodies = [];
+  let traceWidth = 0;
+  let traceHeight = 0;
+  let tracePixelRatio = 1;
+  let traceBounds = { left: 0, right: 0, top: 0, floor: 0 };
+  let traceFrame = 0;
+  let previousTraceTime = 0;
+  let traceStarted = false;
+  let traceLayoutKey = "";
+  let draggedTrace = null;
+  let dragOffsetX = 0;
+  let dragOffsetY = 0;
+
+  const clampTrace = (value, min, max) => Math.min(Math.max(value, min), max);
+  const getTraceBounds = () => {
+    const heroRect = heroInner.getBoundingClientRect();
+    const header = hero.querySelector(".site-header");
+    const headerBottom = header ? header.getBoundingClientRect().bottom - heroRect.top : 0;
+    return {
+      left: 16,
+      right: traceWidth - 16,
+      top: Math.max(14, headerBottom - 12),
+      floor: traceHeight - 18
+    };
+  };
+  const getTraceAnchor = (index) => {
+    const positions = traceWidth <= 760
+      ? [[0.27, 0.18], [0.78, 0.18], [0.22, 0.34], [0.8, 0.34]]
+      : traceWidth <= 1000
+        ? [[0.32, 0.76], [0.46, 0.64], [0.55, 0.78], [0.45, 0.82], [0.56, 0.65], [0.54, 0.9]]
+        : [[0.79, 0.58], [0.65, 0.2], [0.93, 0.22], [0.95, 0.52], [0.65, 0.82], [0.75, 0.84], [0.43, 0.2], [0.77, 0.22], [0.52, 0.91]];
+    const [x, y] = positions[index];
+    return {
+      x: traceWidth * x,
+      y: traceHeight * y
+    };
+  };
+
+  const getTraceScale = () => (
+    traceWidth <= 760 ? 0.6 : traceWidth <= 1000 ? 0.62 : 0.9
+  );
+
+  const createTraceBody = (index) => {
+    const item = traceFeedback[index];
+    const sizeScale = getTraceScale();
+    const anchor = getTraceAnchor(index);
+    const radius = item.diameter * sizeScale / 2;
+    const anchorX = clampTrace(anchor.x, traceBounds.left + radius, traceBounds.right - radius);
+    const anchorY = clampTrace(anchor.y, traceBounds.top + radius, traceBounds.floor - radius);
+    return {
+      opacity: item.opacity,
+      radius,
+      anchorX,
+      anchorY,
+      x: anchorX,
+      y: anchorY,
+      vx: 0,
+      vy: 0,
+      angle: 0,
+      angularVelocity: 0,
+      phase: index * 1.73,
+      dragging: false
+    };
+  };
+
+  const resizeTraceCanvas = () => {
+    const rect = heroInner.getBoundingClientRect();
+    traceWidth = rect.width;
+    traceHeight = rect.height;
+    tracePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    traceCanvas.width = Math.round(traceWidth * tracePixelRatio);
+    traceCanvas.height = Math.round(traceHeight * tracePixelRatio);
+    traceContext.setTransform(tracePixelRatio, 0, 0, tracePixelRatio, 0, 0);
+    traceBounds = getTraceBounds();
+
+    const layoutKey = traceWidth <= 480 ? "small" : traceWidth <= 760 ? "tablet" : traceWidth <= 1000 ? "compact" : "wide";
+    if (traceLayoutKey && traceLayoutKey !== layoutKey) traceBodies.length = 0;
+    traceLayoutKey = layoutKey;
+
+    const targetCount = traceWidth <= 760 ? 4 : traceWidth <= 1000 ? 6 : 5;
+    traceBodies.forEach((body, index) => {
+      const item = traceFeedback[index];
+      const sizeScale = getTraceScale();
+      const anchor = getTraceAnchor(index);
+      body.opacity = item.opacity;
+      body.radius = item.diameter * sizeScale / 2;
+      body.anchorX = clampTrace(anchor.x, traceBounds.left + body.radius, traceBounds.right - body.radius);
+      body.anchorY = clampTrace(anchor.y, traceBounds.top + body.radius, traceBounds.floor - body.radius);
+      body.x = body.anchorX;
+      body.y = body.anchorY;
+      body.vx = 0;
+      body.vy = 0;
+      body.angle = 0;
+      body.angularVelocity = 0;
+    });
+    while (traceBodies.length > targetCount) traceBodies.pop();
+    while (traceBodies.length < targetCount) {
+      traceBodies.push(createTraceBody(traceBodies.length));
+    }
+    renderTraceObjects();
+    if (traceStarted && !reduceMotion) requestTraceFrame();
+  };
+
+  const drawTraceBody = (body) => {
+    const radius = body.radius;
+    const alpha = body.dragging ? Math.min(1, body.opacity + 0.16) : body.opacity;
+    traceContext.save();
+    traceContext.translate(body.x, body.y);
+    traceContext.rotate(body.angle * 0.35);
+    traceContext.globalAlpha = alpha;
+    traceContext.beginPath();
+    traceContext.arc(0, 0, radius, 0, Math.PI * 2);
+    traceContext.shadowColor = "rgba(0, 0, 0, 0.24)";
+    traceContext.shadowBlur = radius * 0.16;
+    traceContext.shadowOffsetY = radius * 0.06;
+    traceContext.fillStyle = "rgba(226, 232, 240, 0.14)";
+    traceContext.fill();
+    traceContext.shadowColor = "transparent";
+    traceContext.shadowBlur = 0;
+    traceContext.shadowOffsetY = 0;
+    traceContext.clip();
+
+    const glass = traceContext.createRadialGradient(-radius * 0.36, -radius * 0.42, radius * 0.03, 0, 0, radius * 1.12);
+    glass.addColorStop(0, "rgba(255, 255, 255, 0.52)");
+    glass.addColorStop(0.22, "rgba(255, 255, 255, 0.18)");
+    glass.addColorStop(0.55, "rgba(245, 248, 252, 0.035)");
+    glass.addColorStop(0.82, "rgba(205, 215, 228, 0.14)");
+    glass.addColorStop(0.96, "rgba(255, 255, 255, 0.24)");
+    glass.addColorStop(1, "rgba(238, 242, 248, 0.48)");
+    traceContext.fillStyle = glass;
+    traceContext.fillRect(-radius, -radius, radius * 2, radius * 2);
+
+    const depth = traceContext.createRadialGradient(radius * 0.24, radius * 0.36, 0, radius * 0.18, radius * 0.22, radius * 1.02);
+    depth.addColorStop(0, "rgba(12, 16, 22, 0.12)");
+    depth.addColorStop(0.62, "rgba(12, 16, 22, 0.015)");
+    depth.addColorStop(1, "rgba(255, 255, 255, 0.08)");
+    traceContext.fillStyle = depth;
+    traceContext.fillRect(-radius, -radius, radius * 2, radius * 2);
+
+    traceContext.save();
+    traceContext.globalCompositeOperation = "screen";
+    traceContext.beginPath();
+    traceContext.ellipse(-radius * 0.3, -radius * 0.42, radius * 0.22, radius * 0.055, -0.48, 0, Math.PI * 2);
+    const highlight = traceContext.createRadialGradient(-radius * 0.3, -radius * 0.42, 0, -radius * 0.3, -radius * 0.42, radius * 0.23);
+    highlight.addColorStop(0, "rgba(255, 255, 255, 0.68)");
+    highlight.addColorStop(1, "rgba(255, 255, 255, 0.015)");
+    traceContext.fillStyle = highlight;
+    traceContext.fill();
+    traceContext.beginPath();
+    traceContext.arc(-radius * 0.48, -radius * 0.25, Math.max(1.2, radius * 0.025), 0, Math.PI * 2);
+    traceContext.fillStyle = "rgba(255, 255, 255, 0.76)";
+    traceContext.fill();
+    traceContext.beginPath();
+    traceContext.arc(0, 0, radius * 0.88, 0.12 * Math.PI, 0.78 * Math.PI);
+    traceContext.strokeStyle = "rgba(255, 255, 255, 0.18)";
+    traceContext.lineWidth = Math.max(0.8, radius * 0.018);
+    traceContext.stroke();
+    traceContext.restore();
+    traceContext.restore();
+
+    traceContext.save();
+    traceContext.globalAlpha = alpha;
+    traceContext.beginPath();
+    traceContext.arc(body.x, body.y, radius - 0.7, 0, Math.PI * 2);
+    const rim = traceContext.createLinearGradient(-radius, -radius, radius, radius);
+    rim.addColorStop(0, "rgba(255, 255, 255, 0.68)");
+    rim.addColorStop(0.55, "rgba(255, 255, 255, 0.3)");
+    rim.addColorStop(1, "rgba(190, 201, 208, 0.42)");
+    traceContext.strokeStyle = rim;
+    traceContext.lineWidth = 1;
+    traceContext.stroke();
+    traceContext.beginPath();
+    traceContext.arc(body.x, body.y, radius * 0.94, 0.86 * Math.PI, 1.88 * Math.PI);
+    traceContext.strokeStyle = "rgba(232, 239, 248, 0.26)";
+    traceContext.lineWidth = Math.max(0.8, radius * 0.012);
+    traceContext.stroke();
+    traceContext.restore();
+  };
+
+  function renderTraceObjects() {
+    if (!traceWidth || !traceHeight) return;
+    traceContext.clearRect(0, 0, traceWidth, traceHeight);
+    traceBodies.forEach(drawTraceBody);
+  }
+
+  document.addEventListener("site-theme-change", () => renderTraceObjects());
+
+  const resolveTraceBounds = (body) => {
+    const radius = body.radius;
+    if (body.x - radius < traceBounds.left) {
+      body.x = traceBounds.left + radius;
+      body.vx = Math.abs(body.vx) * 0.78;
+    } else if (body.x + radius > traceBounds.right) {
+      body.x = traceBounds.right - radius;
+      body.vx = -Math.abs(body.vx) * 0.78;
+    }
+    if (body.y - radius < traceBounds.top) {
+      body.y = traceBounds.top + radius;
+      body.vy = Math.abs(body.vy) * 0.78;
+    } else if (body.y + radius > traceBounds.floor) {
+      body.y = traceBounds.floor - radius;
+      body.vy = -Math.abs(body.vy) * 0.78;
+    }
+  };
+
+  const pointerToTracePoint = (event) => {
+    const rect = traceCanvas.getBoundingClientRect();
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  };
+
+  const hitTestTraceBody = (body, x, y) => {
+    return Math.hypot(x - body.x, y - body.y) <= body.radius;
+  };
+
+  const moveTracePointer = (event) => {
+    const point = pointerToTracePoint(event);
+    const now = performance.now();
+    const elapsed = Math.max((now - tracePointer.lastMove) / 1000, 1 / 120);
+    tracePointer.vx = clampTrace((point.x - tracePointer.x) / elapsed, -1600, 1600);
+    tracePointer.vy = clampTrace((point.y - tracePointer.y) / elapsed, -1600, 1600);
+    tracePointer.x = point.x;
+    tracePointer.y = point.y;
+    tracePointer.active = true;
+    tracePointer.lastMove = now;
+
+    if (draggedTrace) {
+      const nextX = point.x + dragOffsetX;
+      const nextY = point.y + dragOffsetY;
+      const deltaX = nextX - draggedTrace.x;
+      const deltaY = nextY - draggedTrace.y;
+      draggedTrace.x = clampTrace(nextX, traceBounds.left + draggedTrace.radius, traceBounds.right - draggedTrace.radius);
+      draggedTrace.y = clampTrace(nextY, traceBounds.top + draggedTrace.radius, traceBounds.floor - draggedTrace.radius);
+      draggedTrace.vx = clampTrace((draggedTrace.x - (nextX - deltaX)) / elapsed, -1100, 1100);
+      draggedTrace.vy = clampTrace((draggedTrace.y - (nextY - deltaY)) / elapsed, -1100, 1100);
+      draggedTrace.angularVelocity = clampTrace((deltaX - deltaY) * 0.00012 / elapsed, -1.6, 1.6);
+      draggedTrace.angle = clampTrace(draggedTrace.angle + (deltaX - deltaY) * 0.0008, -0.3, 0.3);
+    }
+    requestTraceFrame();
+  };
+
+  const startTraceDrag = (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const target = event.target;
+    if (target instanceof Element && target.closest("a, button, input, textarea, select")) return;
+    const point = pointerToTracePoint(event);
+    tracePointer.x = point.x;
+    tracePointer.y = point.y;
+    tracePointer.active = true;
+    tracePointer.lastMove = performance.now();
+    const body = [...traceBodies].reverse().find((item) => hitTestTraceBody(item, point.x, point.y));
+    if (body) {
+      event.preventDefault();
+      body.dragging = true;
+      draggedTrace = body;
+      body.vx = 0;
+      body.vy = 0;
+      dragOffsetX = body.x - point.x;
+      dragOffsetY = body.y - point.y;
+      heroInner.setPointerCapture(event.pointerId);
+    }
+    requestTraceFrame();
+  };
+
+  const preventTraceTouchScroll = (event) => {
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+    const point = pointerToTracePoint(touch);
+    if (traceBodies.some((body) => hitTestTraceBody(body, point.x, point.y))) {
+      event.preventDefault();
+    }
+  };
+
+  const endTraceDrag = (event) => {
+    if (draggedTrace) {
+      draggedTrace.dragging = false;
+      draggedTrace = null;
+    }
+    tracePointer.active = false;
+    if (heroInner.hasPointerCapture(event.pointerId)) heroInner.releasePointerCapture(event.pointerId);
+    requestTraceFrame();
+  };
+
+  const applyTracePointerForce = (body, deltaTime, now) => {
+    if (!tracePointer.active || now - tracePointer.lastMove > 100) return;
+    const deltaX = body.x - tracePointer.x;
+    const deltaY = body.y - tracePointer.y;
+    const distance = Math.hypot(deltaX, deltaY);
+    const radius = body.radius + 100;
+    if (distance >= radius) return;
+    const proximity = 1 - distance / radius;
+    const force = proximity * proximity * 1500 * deltaTime;
+    const direction = distance > 0.01 ? 1 / distance : 1;
+    body.vx += (distance > 0.01 ? deltaX * direction : 0.7) * force;
+    body.vy += (distance > 0.01 ? deltaY * direction : -0.7) * force;
+    body.vx += tracePointer.vx * proximity * 0.055;
+    body.vy += tracePointer.vy * proximity * 0.055;
+    body.angularVelocity += clampTrace((tracePointer.vx - tracePointer.vy) * proximity * 0.00008, -0.12, 0.12) * deltaTime;
+  };
+
+  function updateTracePhysics(deltaTime, now) {
+    traceBodies.forEach((body) => {
+      if (body.dragging) return;
+      applyTracePointerForce(body, deltaTime, now);
+      const idleX = body.anchorX + Math.sin(now * 0.00045 + body.phase) * 4;
+      const idleY = body.anchorY + Math.cos(now * 0.00038 + body.phase * 1.4) * 6;
+      body.vx += ((idleX - body.x) * 3.2 - body.vx * 2.1) * deltaTime;
+      body.vy += ((idleY - body.y) * 3.2 - body.vy * 2.1) * deltaTime;
+      body.angularVelocity += (-body.angle * 2.8 - body.angularVelocity * 1.8) * deltaTime;
+      body.x += body.vx * deltaTime;
+      body.y += body.vy * deltaTime;
+      body.angle += body.angularVelocity * deltaTime;
+      body.angle = clampTrace(body.angle, -0.3, 0.3);
+      resolveTraceBounds(body);
+    });
+
+    for (let firstIndex = 0; firstIndex < traceBodies.length; firstIndex += 1) {
+      const first = traceBodies[firstIndex];
+      for (let secondIndex = firstIndex + 1; secondIndex < traceBodies.length; secondIndex += 1) {
+        const second = traceBodies[secondIndex];
+        let deltaX = second.x - first.x;
+        let deltaY = second.y - first.y;
+        let distance = Math.hypot(deltaX, deltaY);
+        const minimumDistance = first.radius + second.radius;
+        if (distance >= minimumDistance) continue;
+        if (distance < 0.001) {
+          deltaX = 1;
+          deltaY = 0;
+          distance = 1;
+        }
+
+        const normalX = deltaX / distance;
+        const normalY = deltaY / distance;
+        const inverseFirstMass = first.dragging ? 0 : 1 / (first.radius * first.radius);
+        const inverseSecondMass = second.dragging ? 0 : 1 / (second.radius * second.radius);
+        const inverseMassTotal = inverseFirstMass + inverseSecondMass;
+        if (!inverseMassTotal) continue;
+        const overlap = minimumDistance - distance + 0.01;
+        first.x -= normalX * overlap * inverseFirstMass / inverseMassTotal;
+        first.y -= normalY * overlap * inverseFirstMass / inverseMassTotal;
+        second.x += normalX * overlap * inverseSecondMass / inverseMassTotal;
+        second.y += normalY * overlap * inverseSecondMass / inverseMassTotal;
+
+        const relativeVelocity = (second.vx - first.vx) * normalX + (second.vy - first.vy) * normalY;
+        if (relativeVelocity < 0) {
+          const impulse = -(1 + 0.82) * relativeVelocity / inverseMassTotal;
+          first.vx -= impulse * inverseFirstMass * normalX;
+          first.vy -= impulse * inverseFirstMass * normalY;
+          second.vx += impulse * inverseSecondMass * normalX;
+          second.vy += impulse * inverseSecondMass * normalY;
+        }
+        resolveTraceBounds(first);
+        resolveTraceBounds(second);
+      }
+    }
+  }
+
+  let traceVisible = true;
+  function requestTraceFrame() {
+    if (!traceFrame && !reduceMotion && traceVisible && !document.hidden) {
+      traceFrame = window.requestAnimationFrame(updateTraceFrame);
+    }
+  }
+
+  function updateTraceFrame(now) {
+    traceFrame = 0;
+    if (document.hidden || !traceVisible) return;
+    const deltaTime = previousTraceTime
+      ? Math.min((now - previousTraceTime) / 1000, 1 / 30)
+      : 1 / 60;
+    previousTraceTime = now;
+    updateTracePhysics(deltaTime, now);
+    renderTraceObjects();
+    const moving = traceBodies.some((body) => (
+      body.dragging
+      || Math.abs(body.anchorX - body.x) > 0.25
+      || Math.abs(body.anchorY - body.y) > 0.25
+      || Math.abs(body.vx) > 0.2
+      || Math.abs(body.vy) > 0.2
+      || Math.abs(body.angle) > 0.002
+      || Math.abs(body.angularVelocity) > 0.01
+    ));
+    if (traceStarted && (moving || now - tracePointer.lastMove < 100)) requestTraceFrame();
+  }
+
+  const startTracePhysics = () => {
+    if (reduceMotion || traceStarted) return;
+    traceStarted = true;
+    previousTraceTime = 0;
+    requestTraceFrame();
+  };
+
+  resizeTraceCanvas();
+  window.addEventListener("resize", resizeTraceCanvas);
+  if (!reduceMotion) {
+    heroInner.addEventListener("pointermove", moveTracePointer, { passive: true });
+    heroInner.addEventListener("pointerdown", startTraceDrag, { passive: false });
+    heroInner.addEventListener("pointerup", endTraceDrag);
+    heroInner.addEventListener("pointercancel", endTraceDrag);
+    heroInner.addEventListener("touchstart", preventTraceTouchScroll, { passive: false });
+    heroInner.addEventListener("pointerleave", () => {
+      if (!draggedTrace) tracePointer.active = false;
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && traceFrame) {
+        window.cancelAnimationFrame(traceFrame);
+        traceFrame = 0;
+      } else if (!document.hidden && traceStarted) {
+        previousTraceTime = 0;
+        requestTraceFrame();
+      }
+    });
+    if ("IntersectionObserver" in window) {
+      const traceObserver = new IntersectionObserver((entries) => {
+        traceVisible = entries[0].isIntersecting;
+        if (traceVisible) requestTraceFrame();
+        else if (traceFrame) {
+          window.cancelAnimationFrame(traceFrame);
+          traceFrame = 0;
+        }
+      });
+      traceObserver.observe(heroInner);
+    }
+    window.addEventListener("portfolio:ready", startTracePhysics, { once: true });
+    if (!loader || !loader.isConnected) startTracePhysics();
+  }
+}
+
 const contactSection = document.querySelector(".contact");
 if (finePointer.matches && !reduceMotion) {
   contactSection?.addEventListener("pointermove", (event) => {
@@ -367,7 +809,8 @@ if (skillsSection) {
       skillsThemeButton.setAttribute("aria-label", label);
       skillsThemeButton.title = label;
       const themeColor = document.querySelector('meta[name="theme-color"]');
-      if (themeColor) themeColor.content = isLight ? "#e6e6e6" : "#171717";
+      if (themeColor) themeColor.content = isLight ? "#f7f7f5" : "#171717";
+      document.dispatchEvent(new CustomEvent("site-theme-change", { detail: { theme } }));
     };
 
     const storedTheme = window.localStorage.getItem(skillsThemeStorageKey);
