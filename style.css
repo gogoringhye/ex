@@ -1011,7 +1011,7 @@ main {
 .hero h1 {
   margin: 1.1rem 0 1.4rem;
   color: #fff;
-  font-size: clamp(4.2rem, 11.6vw, 11rem);
+  font-size: clamp(3.5rem, 8.8vw, 8rem);
   line-height: 0.82;
   letter-spacing: -0.085em;
   -webkit-text-stroke: 0.85px rgba(0, 0, 0, 0.72);
@@ -1123,7 +1123,7 @@ main {
     bottom: 4.7rem;
     left: 1.25rem;
   }
-  .hero h1 { font-size: clamp(3.2rem, 13.2vw, 6.8rem); }
+  .hero h1 { font-size: clamp(2.6rem, 10.2vw, 4rem); }
   .hero__bottom { align-items: start; }
   .hero-feature { display: none; }
   .hero-visual__caption { top: 5.5rem; right: 1.25rem; }
@@ -1134,7 +1134,7 @@ main {
   main { padding: 0.35rem; }
   .hero { height: calc(100svh - 0.7rem); min-height: 42rem; }
   .hero__copy { bottom: 4.5rem; }
-  .hero h1 { font-size: clamp(3.1rem, 13.5vw, 4.8rem); }
+  .hero h1 { font-size: clamp(2.5rem, 10.6vw, 3.8rem); }
   .hero-visual__caption { font-size: 0.48rem; }
   .contact { border-radius: 1.5rem; }
   .contact__action { align-items: flex-start; flex-direction: column; }
