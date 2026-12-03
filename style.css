@@ -901,6 +901,7 @@ main {
 .hero {
   height: calc(100svh - 1rem);
   min-height: 38rem;
+  overflow: clip;
   border-radius: 2rem;
   background: var(--forest);
   color: #fff;
@@ -947,6 +948,7 @@ main {
   min-height: 0;
   margin: 0;
   overflow: hidden;
+  border-radius: inherit;
   background: var(--forest);
   box-shadow: none;
 }
