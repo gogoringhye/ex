@@ -376,11 +376,13 @@ if (heroInner && traceCanvas) {
     };
   };
   const getTraceAnchor = (index) => {
-    const positions = traceWidth <= 760
-      ? [[0.27, 0.18], [0.78, 0.18], [0.22, 0.34], [0.8, 0.34]]
+    const positions = traceWidth <= 480
+      ? [[0.28, 0.17], [0.77, 0.18], [0.5, 0.32], [0.2, 0.42], [0.82, 0.4]]
+      : traceWidth <= 760
+        ? [[0.27, 0.18], [0.78, 0.18], [0.22, 0.34], [0.8, 0.34], [0.52, 0.43]]
       : traceWidth <= 1000
         ? [[0.32, 0.76], [0.46, 0.64], [0.55, 0.78], [0.45, 0.82], [0.56, 0.65], [0.54, 0.9]]
-        : [[0.79, 0.58], [0.65, 0.2], [0.93, 0.22], [0.95, 0.52], [0.65, 0.82], [0.75, 0.84], [0.43, 0.2], [0.77, 0.22], [0.52, 0.91]];
+        : [[0.78, 0.57], [0.64, 0.18], [0.92, 0.19], [0.95, 0.48], [0.65, 0.82], [0.88, 0.62], [0.64, 0.36], [0.96, 0.68]];
     const [x, y] = positions[index];
     return {
       x: traceWidth * x,
@@ -389,7 +391,7 @@ if (heroInner && traceCanvas) {
   };
 
   const getTraceScale = () => (
-    traceWidth <= 760 ? 0.6 : traceWidth <= 1000 ? 0.62 : 0.9
+    traceWidth <= 480 ? 0.68 : traceWidth <= 760 ? 0.7 : traceWidth <= 1000 ? 0.72 : 0.78
   );
 
   const createTraceBody = (index) => {
@@ -429,7 +431,7 @@ if (heroInner && traceCanvas) {
     if (traceLayoutKey && traceLayoutKey !== layoutKey) traceBodies.length = 0;
     traceLayoutKey = layoutKey;
 
-    const targetCount = traceWidth <= 760 ? 4 : traceWidth <= 1000 ? 6 : 5;
+    const targetCount = traceWidth <= 480 ? 5 : traceWidth <= 760 ? 5 : traceWidth <= 1000 ? 6 : 8;
     traceBodies.forEach((body, index) => {
       const item = traceFeedback[index];
       const sizeScale = getTraceScale();
