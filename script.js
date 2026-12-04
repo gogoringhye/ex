@@ -82,24 +82,29 @@ const menuButton = document.querySelector(".nav-toggle");
 const navigation = document.querySelector("#primary-navigation");
 
 if (menuButton && navigation) {
+  const mobileMenu = menuButton.closest("[data-mobile-menu]");
+  const setMenuOpen = (isOpen) => {
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+    navigation.classList.toggle("is-open", isOpen);
+    mobileMenu?.setAttribute("data-state", isOpen ? "open" : "closed");
+  };
+
   const closeMenu = (returnFocus = false) => {
-    menuButton.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("is-open");
+    setMenuOpen(false);
     if (returnFocus) menuButton.focus();
   };
 
   const syncMenuState = () => {
-    const isMobile = window.matchMedia("(max-width: 960px)").matches;
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
     if (!isMobile) {
-      menuButton.setAttribute("aria-expanded", "false");
-      navigation.classList.remove("is-open");
+      closeMenu();
     }
   };
 
   menuButton.addEventListener("click", () => {
     const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-    navigation.classList.toggle("is-open", !isOpen);
+    setMenuOpen(!isOpen);
   });
 
   navigation.addEventListener("click", (event) => {
@@ -122,10 +127,48 @@ if (menuButton && navigation) {
 }
 
 const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
-const projects = Array.from(document.querySelectorAll(".work-card[data-category]"));
+const projectOrder = [
+  "Hana Card",
+  "Kylie Cosmetics",
+  "MAGMA",
+  "Sushi",
+  "H&M Shopping",
+  "Cyberfiction",
+  "Fashion Style",
+  "PSD to Web",
+  "Explore Cappadocia",
+  "TOCOBO",
+  "Spline Keyboard",
+  "마루는 강쥐",
+  "와와일공구 아이네꼬"
+];
+const experienceEntry = document.querySelector("[data-experience-entry]");
+const experienceDetails = experienceEntry?.querySelector("details");
+const projects = Array.from(document.querySelectorAll(".work-card[data-category]")).sort((first, second) => {
+  const firstTitle = first.querySelector("h3")?.textContent.trim();
+  const secondTitle = second.querySelector("h3")?.textContent.trim();
+  return projectOrder.indexOf(firstTitle) - projectOrder.indexOf(secondTitle);
+});
 const filterStatus = document.querySelector("#filter-status");
+const projectToggle = document.querySelector("[data-projects-toggle]");
 const projectPreview = document.querySelector(".work-preview");
 const projectPreviewImage = projectPreview?.querySelector("img");
+const projectCategoryLabels = new Map(
+  filterButtons.map((button) => [button.dataset.filter, button.childNodes[0].textContent.trim()])
+);
+let activeProjectFilter = "all";
+let showAllProjects = false;
+
+const projectGrid = document.querySelector(".work-card-grid");
+if (projectGrid) projects.forEach((project) => projectGrid.appendChild(project));
+
+projects.forEach((project, index) => {
+  const number = String(index + 1).padStart(2, "0");
+  const projectNumber = project.querySelector(".work-card__number");
+  const coverLabel = project.querySelector(".work-card__cover-label");
+  if (projectNumber) projectNumber.textContent = `· ${number}`;
+  if (coverLabel) coverLabel.textContent = coverLabel.textContent.replace(/^\d+\s*\/\s*/, `${number} / `);
+});
 
 projects.forEach((project) => {
   const cover = project.querySelector(".work-card__cover");
@@ -183,29 +226,79 @@ const countProjects = (filter) => projects.filter((project) => (
   filter === "all" || project.dataset.category.split(/\s+/).includes(filter)
 )).length;
 
-filterButtons.forEach((button) => {
-  const count = button.querySelector("span");
-  if (count) count.textContent = String(countProjects(button.dataset.filter)).padStart(2, "0");
+const renderProjects = () => {
+  const isExperienceFilter = activeProjectFilter === "experience";
+  const matchingProjects = isExperienceFilter ? [] : projects.filter((project) => (
+    activeProjectFilter === "all" || project.dataset.category.split(/\s+/).includes(activeProjectFilter)
+  ));
+  const visibleLimit = activeProjectFilter === "all" && !showAllProjects ? 6 : matchingProjects.length;
+  const visibleProjects = new Set(matchingProjects.slice(0, visibleLimit));
 
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-    const visibleCount = countProjects(filter);
+  projects.forEach((project) => {
+    project.hidden = isExperienceFilter || !visibleProjects.has(project);
+  });
+  if (experienceEntry) experienceEntry.hidden = !isExperienceFilter;
 
-    filterButtons.forEach((item) => {
-      item.setAttribute("aria-pressed", String(item === button));
-    });
+  filterButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === activeProjectFilter));
+    const count = button.querySelector("span");
+    const countValue = button.dataset.filter === "experience"
+      ? Number(Boolean(experienceEntry))
+      : countProjects(button.dataset.filter);
+    if (count) count.textContent = String(countValue).padStart(2, "0");
+  });
 
-    projects.forEach((project) => {
-      const isVisible = filter === "all" || project.dataset.category.split(/\s+/).includes(filter);
-      project.hidden = !isVisible;
-    });
+  if (projectToggle) {
+    const canExpand = activeProjectFilter === "all" && matchingProjects.length > 6;
+    projectToggle.hidden = !canExpand;
+    projectToggle.setAttribute("aria-expanded", String(showAllProjects && canExpand));
+    projectToggle.innerHTML = showAllProjects
+      ? 'SHOW FEWER PROJECTS <span aria-hidden="true">↑</span>'
+      : 'VIEW ALL PROJECTS <span aria-hidden="true">↓</span>';
+  }
 
-    if (filterStatus) {
-      const filterLabel = button.childNodes[0].textContent.trim();
-      filterStatus.textContent = `${filterLabel} 프로젝트 ${visibleCount}개를 표시합니다.`;
+  if (filterStatus) {
+    const filterLabel = projectCategoryLabels.get(activeProjectFilter) || "전체";
+    if (isExperienceFilter) {
+      filterStatus.textContent = "실무 경험 요약을 표시합니다. 내용을 펼쳐 경력, 사례, 피드백을 확인할 수 있습니다.";
+    } else if (activeProjectFilter === "all" && visibleLimit < matchingProjects.length) {
+      filterStatus.textContent = `전체 프로젝트 ${visibleLimit}개를 표시합니다. 총 ${matchingProjects.length}개 프로젝트는 전체 보기에서 확인할 수 있습니다.`;
+    } else {
+      filterStatus.textContent = `${filterLabel} 프로젝트 ${visibleLimit}개를 표시합니다.`;
     }
+  }
+};
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    activeProjectFilter = button.dataset.filter;
+    showAllProjects = false;
+    if (activeProjectFilter !== "experience" && experienceDetails) experienceDetails.open = false;
+    renderProjects();
   });
 });
+
+projectToggle?.addEventListener("click", () => {
+  showAllProjects = !showAllProjects;
+  renderProjects();
+});
+renderProjects();
+
+document.querySelectorAll('a[href="#experience"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    activeProjectFilter = "experience";
+    showAllProjects = false;
+    renderProjects();
+    experienceEntry?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    window.history.replaceState(null, "", "#experience");
+  });
+});
+
+if (window.location.hash === "#experience") {
+  activeProjectFilter = "experience";
+  renderProjects();
+}
 
 const hero = document.querySelector(".hero");
 const heroVisual = hero?.querySelector(".hero-visual");
@@ -231,7 +324,10 @@ const backToTop = document.querySelector(".back-to-top");
 const siteHeader = document.querySelector(".site-header");
 const currentSectionLabel = document.querySelector("[data-current-section]");
 const scrollIndex = document.querySelector(".scroll-index");
-const trackedSections = Array.from(document.querySelectorAll("main > section[id]:not(#top), footer[id]"));
+const trackedSections = [
+  experienceEntry,
+  ...Array.from(document.querySelectorAll("main > section[id]:not(#top), footer[id]"))
+].filter(Boolean);
 const sectionNavigationLinks = Array.from(document.querySelectorAll(".site-nav a[href^=\"#\"], .contact__nav a[href^=\"#\"]"));
 let scrollFrame = 0;
 
@@ -245,8 +341,11 @@ const updateScrollState = () => {
 
   const markerLine = window.innerHeight * 0.46;
   const activeSection = trackedSections.find((section) => {
+    if (section.hidden) return false;
     const bounds = section.getBoundingClientRect();
-    return bounds.top <= markerLine && bounds.bottom > markerLine;
+    const markerIsInsideSection = bounds.top <= markerLine && bounds.bottom > markerLine;
+    const experienceIsVisible = section === experienceEntry && bounds.top <= markerLine && bounds.bottom > 0;
+    return markerIsInsideSection || experienceIsVisible;
   });
   if (activeSection) {
     const sectionIndex = trackedSections.indexOf(activeSection);
@@ -258,6 +357,9 @@ const updateScrollState = () => {
         link.removeAttribute("aria-current");
       }
     });
+  } else if (hero && window.scrollY < hero.offsetHeight) {
+    if (currentSectionLabel) currentSectionLabel.textContent = "01";
+    sectionNavigationLinks.forEach((link) => link.removeAttribute("aria-current"));
   }
 
   if (hero && heroVisual && !reduceMotion) {
@@ -849,3 +951,173 @@ if (skillsSection) {
     applySkillsView("skills");
   }
 }
+
+// Add only approved, privacy-masked mail excerpts: quote, competency, context, sender, received, image.
+const clientFeedback = [];
+const feedbackCompetencies = new Map([
+  ["responsibility", "RESPONSIBILITY"],
+  ["communication", "COMMUNICATION"],
+  ["quick-response", "QUICK RESPONSE"],
+  ["attention-to-detail", "ATTENTION TO DETAIL"],
+  ["problem-solving", "PROBLEM SOLVING"],
+  ["client-trust", "CLIENT TRUST"]
+]);
+const feedbackList = document.querySelector("[data-feedback-list]");
+const feedbackDialog = document.querySelector("#feedback-dialog");
+const feedbackDialogImage = feedbackDialog?.querySelector("[data-feedback-image]");
+const feedbackCloseButton = feedbackDialog?.querySelector("[data-feedback-close]");
+let feedbackReturnFocus = null;
+
+if (feedbackList) {
+  if (clientFeedback.length === 0) {
+    feedbackList.innerHTML = '<p class="feedback-empty">공개가 허용된 실제 피드백을 확인한 뒤 추가합니다.</p>';
+  } else {
+    feedbackList.replaceChildren();
+    clientFeedback.forEach((feedback, index) => {
+      const requiredFields = ["quote", "competency", "context", "sender", "received", "image"];
+      const hasRequiredFields = requiredFields.every((field) => (
+        typeof feedback[field] === "string" && feedback[field].trim().length > 0
+      ));
+      if (!hasRequiredFields || !feedbackCompetencies.has(feedback.competency)) {
+        console.error(`Client feedback entry ${index + 1} is incomplete or has an unknown competency.`);
+        return;
+      }
+
+      const entry = document.createElement("article");
+      entry.className = "feedback-entry";
+      const competency = document.createElement("p");
+      competency.className = "feedback-entry__competency";
+      competency.textContent = feedbackCompetencies.get(feedback.competency);
+
+      const quote = document.createElement("blockquote");
+      quote.className = "feedback-entry__quote";
+      quote.textContent = feedback.quote;
+
+      const context = document.createElement("p");
+      context.className = "feedback-entry__context";
+      context.textContent = feedback.context;
+
+      const meta = document.createElement("p");
+      meta.className = "feedback-entry__meta";
+      meta.textContent = `${feedback.sender} · ${feedback.received}`;
+
+      const sourceButton = document.createElement("button");
+      sourceButton.className = "feedback-entry__source";
+      sourceButton.type = "button";
+      sourceButton.textContent = "메일 원본 보기 ↗";
+      sourceButton.addEventListener("click", () => {
+        if (!feedbackDialog || !feedbackDialogImage) return;
+        feedbackReturnFocus = sourceButton;
+        feedbackDialogImage.src = feedback.image;
+        feedbackDialogImage.alt = `개인정보가 마스킹된 ${feedback.sender} 피드백 메일 캡처`;
+        feedbackDialog.showModal();
+        feedbackCloseButton?.focus();
+      });
+
+      entry.append(competency, quote, context, meta, sourceButton);
+      feedbackList.appendChild(entry);
+    });
+  }
+}
+
+if (feedbackDialog && feedbackDialogImage) {
+  const closeFeedbackDialog = () => {
+    if (feedbackDialog.open) feedbackDialog.close();
+  };
+
+  feedbackCloseButton?.addEventListener("click", closeFeedbackDialog);
+  feedbackDialog.addEventListener("click", (event) => {
+    if (event.target === feedbackDialog) closeFeedbackDialog();
+  });
+  feedbackDialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeFeedbackDialog();
+      return;
+    }
+    if (event.key !== "Tab" || !feedbackCloseButton) return;
+    event.preventDefault();
+    feedbackCloseButton.focus();
+  });
+  feedbackDialog.addEventListener("close", () => {
+    feedbackDialogImage.removeAttribute("src");
+    if (feedbackReturnFocus?.isConnected) feedbackReturnFocus.focus();
+    feedbackReturnFocus = null;
+  });
+}
+
+(() => {
+  const widget = document.querySelector("[data-portfolio-wa]");
+  if (!widget) return;
+
+  const toggleButton = widget.querySelector("[data-wa-toggle]");
+  const closeButton = widget.querySelector("[data-wa-close]");
+  const panel = widget.querySelector(".portfolio-wa__panel");
+  const startLink = widget.querySelector("[data-wa-start]");
+  const setupNote = widget.querySelector("[data-wa-setup]");
+  if (!toggleButton || !closeButton || !panel || !startLink || !setupNote) return;
+
+  const revealValue = Number.parseInt(widget.dataset.revealAfter || "", 10);
+  const revealAfter = Number.isFinite(revealValue) ? Math.max(0, revealValue) : 480;
+  const phoneValue = widget.dataset.phone || "";
+  const phone = phoneValue.replace(/\D/g, "");
+  const message = widget.dataset.message || "";
+
+  if (phone) {
+    startLink.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    startLink.target = "_blank";
+    startLink.rel = "noopener noreferrer";
+    startLink.removeAttribute("aria-disabled");
+    startLink.removeAttribute("tabindex");
+    setupNote.hidden = true;
+  } else if (phoneValue.trim()) {
+    setupNote.textContent = "국가번호를 포함한 상담 전화번호를 확인해 주세요.";
+  }
+
+  const setChatOpen = (isOpen) => {
+    widget.dataset.chatState = isOpen ? "open" : "closed";
+    toggleButton.setAttribute("aria-expanded", String(isOpen));
+    toggleButton.setAttribute("aria-label", `WhatsApp 상담창 ${isOpen ? "닫기" : "열기"}`);
+    panel.setAttribute("aria-hidden", String(!isOpen));
+  };
+
+  const closeChat = (returnFocus = false) => {
+    setChatOpen(false);
+    if (returnFocus) toggleButton.focus();
+  };
+
+  toggleButton.addEventListener("click", () => {
+    const isOpen = widget.dataset.chatState !== "open";
+    setChatOpen(isOpen);
+    if (isOpen) closeButton.focus();
+    else toggleButton.focus();
+  });
+
+  closeButton.addEventListener("click", () => closeChat(true));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && widget.dataset.chatState === "open") {
+      closeChat(true);
+    }
+  });
+
+  const revealWidget = () => {
+    if (window.scrollY >= revealAfter) {
+      widget.dataset.visible = "true";
+      setChatOpen(true);
+      window.removeEventListener("scroll", scheduleReveal);
+    }
+  };
+
+  let revealFrame = 0;
+  const scheduleReveal = () => {
+    if (revealFrame) return;
+    revealFrame = window.requestAnimationFrame(() => {
+      revealFrame = 0;
+      revealWidget();
+    });
+  };
+
+  window.addEventListener("scroll", scheduleReveal, { passive: true });
+  revealWidget();
+})();
