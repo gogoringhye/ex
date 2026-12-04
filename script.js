@@ -150,17 +150,149 @@ const projects = Array.from(document.querySelectorAll(".work-card[data-category]
   return projectOrder.indexOf(firstTitle) - projectOrder.indexOf(secondTitle);
 });
 const filterStatus = document.querySelector("#filter-status");
+const projectToolbar = document.querySelector("#project-filters");
 const projectToggle = document.querySelector("[data-projects-toggle]");
 const projectPreview = document.querySelector(".work-preview");
 const projectPreviewImage = projectPreview?.querySelector("img");
+const bookScroll = document.querySelector("[data-book-scroll]");
+const book = bookScroll?.querySelector("[data-book]");
+const bookPages = bookScroll?.querySelector("[data-book-pages]");
+const bookFrontCover = bookScroll?.querySelector("[data-book-front]");
+const bookBackCover = bookScroll?.querySelector("[data-book-back-cover]");
 const projectCategoryLabels = new Map(
   filterButtons.map((button) => [button.dataset.filter, button.childNodes[0].textContent.trim()])
 );
 let activeProjectFilter = "all";
 let showAllProjects = false;
+let bookTimeline;
+let isBookView = false;
+let bookResizeTimer;
+
+const scrollToProjectFilters = () => {
+  projectToolbar?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  projectToolbar?.focus({ preventScroll: true });
+};
 
 const projectGrid = document.querySelector(".work-card-grid");
 if (projectGrid) projects.forEach((project) => projectGrid.appendChild(project));
+
+const bookAnimationAvailable = Boolean(
+  bookScroll
+  && book
+  && bookPages
+  && bookFrontCover
+  && bookBackCover
+  && projectGrid
+  && window.gsap
+  && window.ScrollTrigger
+  && !reduceMotion
+);
+
+if (bookAnimationAvailable) {
+  window.gsap.registerPlugin(window.ScrollTrigger);
+  bookScroll.classList.add("is-enhanced");
+}
+
+const createBookHalf = (side) => {
+  const half = document.createElement("div");
+  half.className = `page__half page__half--${side}`;
+  return half;
+};
+
+const buildBook = (visibleProjects) => {
+  if (!bookAnimationAvailable || !projectGrid) return;
+
+  if (bookTimeline) {
+    bookTimeline.scrollTrigger?.kill();
+    bookTimeline.kill();
+    bookTimeline = undefined;
+  }
+
+  projects.forEach((project) => {
+    projectGrid.appendChild(project);
+    project.setAttribute("role", "listitem");
+  });
+  bookPages.replaceChildren();
+
+  if (!visibleProjects.length) {
+    bookScroll.style.setProperty("--book-scroll-length", "0svh");
+    window.ScrollTrigger.refresh();
+    return;
+  }
+
+  for (let index = 0; index < visibleProjects.length; index += 2) {
+    const sheet = document.createElement("div");
+    const front = createBookHalf("front");
+    const back = createBookHalf("back");
+    const frontProject = visibleProjects[index];
+    const backProject = visibleProjects[index + 1];
+    const titles = [frontProject, backProject]
+      .filter(Boolean)
+      .map((project) => project.querySelector("h3")?.textContent.trim())
+      .filter(Boolean);
+
+    sheet.className = "book__page";
+    sheet.setAttribute("role", "listitem");
+    sheet.setAttribute("aria-label", titles.join(", "));
+    frontProject.setAttribute("role", "group");
+    frontProject.setAttribute("aria-label", titles[0]);
+    front.appendChild(frontProject);
+    sheet.appendChild(front);
+
+    if (backProject) {
+      backProject.setAttribute("role", "group");
+      backProject.setAttribute("aria-label", titles[1]);
+      back.appendChild(backProject);
+    }
+
+    sheet.appendChild(back);
+    bookPages.appendChild(sheet);
+  }
+
+  const pages = [bookFrontCover, ...bookPages.children, bookBackCover];
+  const turns = pages.filter((page) => page !== bookBackCover);
+  const depth = 0.7;
+
+  bookScroll.style.setProperty("--book-scroll-length", `${turns.length * 50}svh`);
+  window.gsap.set(book, { xPercent: -50, yPercent: -50 });
+  window.gsap.set(pages, {
+    rotateY: 0,
+    z: (index) => (pages.length - index - 1) * depth,
+    force3D: true
+  });
+
+  bookTimeline = window.gsap.timeline({
+    scrollTrigger: {
+      trigger: bookScroll,
+      start: () => bookScroll.getBoundingClientRect().top + window.scrollY,
+      end: () => bookScroll.getBoundingClientRect().bottom + window.scrollY - window.innerHeight,
+      scrub: 0.6,
+      invalidateOnRefresh: true
+    }
+  });
+
+  turns.forEach((page, index) => {
+    bookTimeline.to(page, {
+      rotateY: -180,
+      z: (index + 1) * depth,
+      duration: 1,
+      ease: "none"
+    }, index);
+  });
+
+  bookTimeline.to(book, { xPercent: 0, duration: 1, ease: "none" }, 0);
+
+  window.ScrollTrigger.refresh();
+};
+
+if (bookAnimationAvailable) {
+  window.addEventListener("resize", () => {
+    window.clearTimeout(bookResizeTimer);
+    bookResizeTimer = window.setTimeout(() => {
+      window.ScrollTrigger.refresh();
+    }, 150);
+  });
+}
 
 projects.forEach((project, index) => {
   const number = String(index + 1).padStart(2, "0");
@@ -200,6 +332,7 @@ if (projectPreview && projectPreviewImage && window.matchMedia("(hover: hover) a
 
   projects.forEach((project) => {
     project.addEventListener("pointerenter", (event) => {
+      if (isBookView) return;
       const source = project.querySelector(".work-card__image")?.getAttribute("src");
       if (!source) return;
       projectPreviewImage.src = source;
@@ -209,6 +342,7 @@ if (projectPreview && projectPreviewImage && window.matchMedia("(hover: hover) a
     project.addEventListener("pointermove", positionPreview);
     project.addEventListener("pointerleave", () => projectPreview.classList.remove("is-visible"));
     project.addEventListener("focusin", () => {
+      if (isBookView) return;
       const source = project.querySelector(".work-card__image")?.getAttribute("src");
       if (!source) return;
       projectPreviewImage.src = source;
@@ -233,11 +367,19 @@ const renderProjects = () => {
   ));
   const visibleLimit = activeProjectFilter === "all" && !showAllProjects ? 6 : matchingProjects.length;
   const visibleProjects = new Set(matchingProjects.slice(0, visibleLimit));
+  const showBook = bookAnimationAvailable && activeProjectFilter === "all";
 
   projects.forEach((project) => {
     project.hidden = isExperienceFilter || !visibleProjects.has(project);
   });
   if (experienceEntry) experienceEntry.hidden = !isExperienceFilter;
+  if (bookAnimationAvailable) {
+    isBookView = showBook;
+    bookScroll.hidden = !showBook;
+    projectGrid.hidden = showBook;
+    buildBook(showBook ? matchingProjects.slice(0, visibleLimit) : []);
+    if (showBook) projectPreview?.classList.remove("is-visible");
+  }
 
   filterButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.filter === activeProjectFilter));
@@ -253,7 +395,7 @@ const renderProjects = () => {
     projectToggle.hidden = !canExpand;
     projectToggle.setAttribute("aria-expanded", String(showAllProjects && canExpand));
     projectToggle.innerHTML = showAllProjects
-      ? 'SHOW FEWER PROJECTS <span aria-hidden="true">↑</span>'
+      ? '프로젝트 자세히 살펴보기 <span aria-hidden="true">↑</span>'
       : 'VIEW ALL PROJECTS <span aria-hidden="true">↓</span>';
   }
 
@@ -269,6 +411,16 @@ const renderProjects = () => {
   }
 };
 
+const returnToPublishingFilter = () => {
+  activeProjectFilter = "publishing";
+  showAllProjects = false;
+  if (experienceDetails) experienceDetails.open = false;
+  renderProjects();
+  scrollToProjectFilters();
+};
+
+document.querySelector("[data-book-publishing-return]")?.addEventListener("click", returnToPublishingFilter);
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     activeProjectFilter = button.dataset.filter;
@@ -279,7 +431,11 @@ filterButtons.forEach((button) => {
 });
 
 projectToggle?.addEventListener("click", () => {
-  showAllProjects = !showAllProjects;
+  if (showAllProjects) {
+    returnToPublishingFilter();
+    return;
+  }
+  showAllProjects = true;
   renderProjects();
 });
 renderProjects();
@@ -1104,8 +1260,8 @@ if (feedbackDialog && feedbackDialogImage) {
   const revealWidget = () => {
     if (window.scrollY >= revealAfter) {
       widget.dataset.visible = "true";
-      setChatOpen(true);
-      window.removeEventListener("scroll", scheduleReveal);
+    } else if (window.matchMedia("(max-width: 480px)").matches) {
+      widget.dataset.visible = "false";
     }
   };
 
@@ -1119,5 +1275,6 @@ if (feedbackDialog && feedbackDialogImage) {
   };
 
   window.addEventListener("scroll", scheduleReveal, { passive: true });
+  window.addEventListener("resize", scheduleReveal);
   revealWidget();
 })();
