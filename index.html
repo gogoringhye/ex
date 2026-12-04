@@ -11,6 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
     <script src="./hero-feedback.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="./script.js" defer></script>
   </head>
   <body>
@@ -79,6 +81,7 @@
             <figcaption class="hero-visual__caption"><span>SELECTED WORK — WEB EXPERIENCE</span><span>PORTFOLIO — 2026</span></figcaption>
           </figure>
           <canvas class="hero-traces" aria-hidden="true"></canvas>
+          <p class="hero-gesture-hint">PULL &amp; RELEASE THE BUBBLES<small>UP OR DOWN</small></p>
           <a class="scroll-cue" href="#experience"><span class="scroll-cue__line" aria-hidden="true"></span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
           <a class="hero-feature" href="#work" aria-label="프로젝트 목록에서 Explore Cappadocia 보기">
             <img src="./img/dorarun.png" alt="" aria-hidden="true">
@@ -100,7 +103,7 @@
           <p class="section-heading__aside">실무 역량과 맞닿은 웹 퍼블리싱 프로젝트부터 살펴보고, 분류를 눌러 관심 있는 작업을 확인해 보세요.</p>
         </div>
 
-        <div class="work-toolbar">
+        <div class="work-toolbar" id="project-filters" tabindex="-1">
           <p class="work-toolbar__label">PROJECT ARCHIVE <span aria-hidden="true">↘</span></p>
           <div class="filters" role="group" aria-label="프로젝트 분류">
             <button class="filter-button" type="button" data-filter="all" aria-pressed="true">전체 <span>13</span></button>
@@ -113,7 +116,42 @@
         </div>
         <p class="filter-status" id="filter-status" aria-live="polite"></p>
 
-        <div class="work-card-grid" id="project-list" role="list">
+        <section class="book-scroll" id="project-list" data-book-scroll aria-label="포트폴리오 프로젝트 책">
+          <div class="book-stage">
+            <div class="book" data-book>
+              <div class="book__spine" aria-hidden="true"></div>
+              <div class="book__page book__cover book__cover--front" data-book-front>
+                <div class="page__half page__half--front">
+                  <div class="page__content">
+                    <p class="book__overline">NANA · WEB PUBLISHER</p>
+                    <h2>Selected<br>Work</h2>
+                    <p>구현에서 운영까지,<br>웹의 모든 순간을 고민합니다.</p>
+                  </div>
+                </div>
+                <div class="page__half page__half--back">
+                  <div class="page__content">
+                    <p>사용성과 유지보수성을 고려하며<br>완성도 높은 웹 경험을 만들어갑니다.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="book__pages" data-book-pages role="list" aria-label="프로젝트 페이지"></div>
+              <div class="book__page book__cover book__cover--back" data-book-back-cover>
+                <div class="page__half page__half--front">
+                  <div class="page__content">
+                    <p class="book__overline">NEXT CHAPTER</p>
+                    <p>상단에서 관심 있는 카테고리를 선택하고,<br>아래로 스크롤하여 다양한 작업물을 만나보세요.</p>
+                    <p lang="en">Select a category above and scroll down to explore a range of projects.</p>
+                    <button class="book-back-cta" type="button" data-book-publishing-return>프로젝트 자세히 살펴보기 <span aria-hidden="true">↑</span></button>
+                  </div>
+                </div>
+                <div class="page__half page__half--back"></div>
+              </div>
+            </div>
+          </div>
+          <p class="book-scroll__hint" aria-hidden="true">스크롤하여 책장을 넘겨보세요 <span>↓</span></p>
+        </section>
+
+        <div class="work-card-grid" role="list" aria-label="프로젝트 목록">
           <article class="experience-entry" id="experience" role="listitem" data-experience-entry hidden>
             <details class="experience-entry__details">
               <summary class="experience-entry__summary">
