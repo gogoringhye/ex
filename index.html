@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#171717">
-    <meta name="description" content="NANA의 웹 퍼블리싱 포트폴리오입니다. 반응형 웹, 인터랙션, UI 프로토타입 작업을 소개합니다.">
+    <meta name="description" content="NANA의 웹 퍼블리싱 포트폴리오입니다. 실무 운영 경험과 웹 퍼블리싱, 인터랙션 프로젝트를 소개합니다.">
     <title>NANA — Web Publisher Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,17 @@
     <div class="loader" id="loader" aria-hidden="true">
       <div class="loader__content">
         <div class="loader__brand"><span>N/</span><span>NANA · WEB PUBLISHER</span></div>
-        <p class="loader__headline">MAKE<br>THE WEB<br><em>FEEL GOOD.</em></p>
+        <div class="mgw-loading-stamp">
+          <svg class="mgw-loading-circle" viewBox="0 0 240 240" aria-hidden="true">
+            <defs>
+              <path id="mgw-loading-text-path" d="M 120,32 A 88,88 0 1,1 120,208 A 88,88 0 1,1 120,32" fill="none" />
+            </defs>
+            <text textLength="540" lengthAdjust="spacing">
+              <textPath href="#mgw-loading-text-path">MAKEGOODWEB · MAKEGOODWEB ·</textPath>
+            </text>
+          </svg>
+          <span class="mgw-loading-year">2027</span>
+        </div>
         <div class="loader__track"><span id="loaderFill"></span></div>
         <div class="loader__footer"><span id="loaderStatus">PREPARING SELECTED WORK</span><span id="loaderPercent">00%</span></div>
       </div>
@@ -27,16 +37,17 @@
 
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <header class="site-header">
+        <header class="site-header" data-mobile-menu data-state="closed">
           <a class="wordmark" href="#top" aria-label="포트폴리오 처음으로">
             <span class="wordmark__symbol" aria-hidden="true">N/</span>
             <span class="wordmark__name">NANA<br>WEB PUBLISHER</span>
           </a>
-          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-            <span class="nav-toggle__label">MENU</span>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-label="메뉴 열기" aria-controls="primary-navigation">
+            <span aria-hidden="true">MENU</span>
             <span class="nav-toggle__icon" aria-hidden="true"></span>
           </button>
           <nav class="site-nav" id="primary-navigation" aria-label="주요 메뉴">
+            <a href="#experience">실무 경험</a>
             <a href="#work">프로젝트</a>
             <a href="#skills">역량</a>
             <a class="site-nav__contact" href="#contact">연락하기 <span aria-hidden="true">↗</span></a>
@@ -52,8 +63,8 @@
             </h1>
             <div class="hero__bottom">
               <div>
-                <p class="hero__manifesto">구조를 이해하고, 디테일을 구현하며<br>더 나은 웹 경험을 만듭니다.</p>
-                <p class="hero__intro">시맨틱 마크업과 반응형 레이아웃, 필요한 만큼의 인터랙션으로<br class="desktop-break"> 보기 좋고 사용하기 편한 화면을 고민합니다.</p>
+                <p class="hero__manifesto">구현에서 운영까지,<br>웹의 모든 순간을 고민합니다.</p>
+                <p class="hero__intro">웹 퍼블리싱 역량과 실무 운영 경험을 바탕으로, 사용성과 유지보수성을 고려하며<br class="desktop-break"> 완성도 높은 웹 경험을 만들어갑니다.</p>
               </div>
               <a class="magnetic" href="#work" aria-label="프로젝트 살펴보기">
                 <span class="magnetic__inner">
@@ -68,7 +79,7 @@
             <figcaption class="hero-visual__caption"><span>SELECTED WORK — WEB EXPERIENCE</span><span>PORTFOLIO — 2026</span></figcaption>
           </figure>
           <canvas class="hero-traces" aria-hidden="true"></canvas>
-          <a class="scroll-cue" href="#work"><span class="scroll-cue__line" aria-hidden="true"></span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+          <a class="scroll-cue" href="#experience"><span class="scroll-cue__line" aria-hidden="true"></span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
           <a class="hero-feature" href="#work" aria-label="프로젝트 목록에서 Explore Cappadocia 보기">
             <img src="./img/dorarun.png" alt="" aria-hidden="true">
             <span class="hero-feature__copy">
@@ -83,25 +94,144 @@
       <section class="work section-shell" id="work" aria-labelledby="work-title">
         <div class="section-heading reveal">
           <div>
-            <p class="eyebrow">SELECTED WORK <span class="eyebrow__divider">/</span> 01—13</p>
+            <p class="eyebrow">SELECTED WORK <span class="eyebrow__divider">/</span> 02</p>
             <h2 id="work-title">프로젝트로 보여주는<br><span>웹과 인터랙션.</span></h2>
           </div>
-          <p class="section-heading__aside">프로젝트를 선택해 자세히 보고, 분류를 눌러 원하는 작업만 살펴보세요.</p>
+          <p class="section-heading__aside">실무 역량과 맞닿은 웹 퍼블리싱 프로젝트부터 살펴보고, 분류를 눌러 관심 있는 작업을 확인해 보세요.</p>
         </div>
 
         <div class="work-toolbar">
           <p class="work-toolbar__label">PROJECT ARCHIVE <span aria-hidden="true">↘</span></p>
           <div class="filters" role="group" aria-label="프로젝트 분류">
             <button class="filter-button" type="button" data-filter="all" aria-pressed="true">전체 <span>13</span></button>
-            <button class="filter-button" type="button" data-filter="web" aria-pressed="false">웹 구현 <span>09</span></button>
-            <button class="filter-button" type="button" data-filter="responsive" aria-pressed="false">반응형 <span>03</span></button>
-            <button class="filter-button" type="button" data-filter="design" aria-pressed="false">디자인 · 프로토타입 <span>07</span></button>
+            <button class="filter-button" type="button" data-filter="publishing" aria-pressed="false">웹 퍼블리싱 <span>08</span></button>
+            <button class="filter-button" type="button" data-filter="interaction" aria-pressed="false">인터랙션 <span>04</span></button>
+            <button class="filter-button" type="button" data-filter="prototype" aria-pressed="false">UI/UX · 프로토타입 <span>03</span></button>
+            <button class="filter-button" type="button" data-filter="graphic" aria-pressed="false">그래픽 디자인 <span>02</span></button>
+            <button class="filter-button" type="button" data-filter="experience" aria-pressed="false">실무 경험 <span>01</span></button>
           </div>
         </div>
-        <p class="filter-status" id="filter-status" aria-live="polite">전체 프로젝트 13개를 표시합니다.</p>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
 
-        <div class="work-card-grid" role="list">
-          <article class="work-card reveal" role="listitem" data-category="web">
+        <div class="work-card-grid" id="project-list" role="list">
+          <article class="experience-entry" id="experience" role="listitem" data-experience-entry hidden>
+            <details class="experience-entry__details">
+              <summary class="experience-entry__summary">
+                <span class="eyebrow">PROFESSIONAL EXPERIENCE <span class="eyebrow__divider">/</span> 01</span>
+                <span class="experience-entry__title">실무에서 쌓아온<br>웹 경험과 신뢰.</span>
+                <span class="experience-entry__description">실제 서비스 환경에서의 운영·퍼블리싱·기능 개선 경험을 확인할 수 있습니다.</span>
+                <span class="experience-entry__prompt">경력과 사례 자세히 보기 <span aria-hidden="true">＋</span></span>
+              </summary>
+              <div class="experience-entry__content">
+                <section class="experience__career" aria-labelledby="career-title">
+                  <div class="experience__subheading">
+                    <p class="eyebrow">01 / CAREER</p>
+                    <h3 id="career-title">경력 소개</h3>
+                  </div>
+                  <div class="career-entry">
+                    <!-- TODO: 실제 회사명과 재직 기간을 확인해 입력하세요. -->
+                    <div class="career-entry__top">
+                      <p class="career-entry__company">회사명 입력 예정</p>
+                      <p class="career-entry__period">근무 기간 입력 예정</p>
+                    </div>
+                    <div class="career-entry__details">
+                      <p><span>TEAM</span>운영팀</p>
+                      <p><span>ROLE</span>Web Publishing &amp; Operation</p>
+                      <p><span>FOCUS</span>서비스 운영 · 퍼블리싱 · 기능 개선 · 품질 관리</p>
+                    </div>
+                    <p class="career-entry__note">주요 담당 업무와 구체적인 범위는 확인 후 추가합니다.</p>
+                  </div>
+                </section>
+
+                <section class="experience__abilities" aria-labelledby="abilities-title">
+                  <div class="experience__subheading">
+                    <p class="eyebrow">02 / WHAT I DO</p>
+                    <h3 id="abilities-title">주요 실무 역량</h3>
+                    <p>아래 항목은 실무 역량을 정리하기 위한 초안입니다. 실제 수행 범위를 확인해 조정합니다.</p>
+                  </div>
+                  <div class="ability-list">
+                    <article class="ability-item">
+                      <p class="ability-item__index">01</p>
+                      <div><p class="ability-item__label">WEB OPERATION</p><h4>웹사이트 운영</h4></div>
+                      <ul><li>웹사이트 콘텐츠 관리</li><li>기존 페이지 업데이트</li><li>서비스 운영 및 유지보수</li><li>고객사 요청사항 반영</li></ul>
+                    </article>
+                    <article class="ability-item">
+                      <p class="ability-item__index">02</p>
+                      <div><p class="ability-item__label">WEB PUBLISHING</p><h4>실무 퍼블리싱</h4></div>
+                      <ul><li>신규 콘텐츠 페이지 제작</li><li>기존 페이지 마크업 수정</li><li>디자인 가이드 기반 UI 구현</li><li>PC 및 모바일 화면 대응</li></ul>
+                    </article>
+                    <article class="ability-item">
+                      <p class="ability-item__index">03</p>
+                      <div><p class="ability-item__label">TROUBLESHOOTING</p><h4>기능 분석 및 개선</h4></div>
+                      <ul><li>기존 코드 구조 분석</li><li>JavaScript 및 jQuery 기능 수정</li><li>서비스 오류 원인 파악</li><li>기존 기능을 고려한 유지보수</li></ul>
+                    </article>
+                    <article class="ability-item">
+                      <p class="ability-item__index">04</p>
+                      <div><p class="ability-item__label">QUALITY ASSURANCE</p><h4>업무 정확성 및 품질 관리</h4></div>
+                      <ul><li>콘텐츠 데이터 검수</li><li>페이지 및 기능 작동 확인</li><li>수정 사항 영향도 확인</li><li>사용자 관점의 화면 검수</li></ul>
+                    </article>
+                  </div>
+                </section>
+
+                <section class="experience__cases" aria-labelledby="cases-title">
+                  <div class="experience__subheading experience__subheading--row">
+                    <div><p class="eyebrow">03 / SELECTED CASES</p><h3 id="cases-title">대표 실무 사례</h3></div>
+                    <p>사례는 실제 업무 내용과 결과를 확인한 뒤 공개 가능한 범위에서 작성합니다.</p>
+                  </div>
+                  <div class="case-list">
+                    <details class="case-item">
+                      <summary><span class="case-item__number">CASE 01</span><span class="case-item__title">학회 및 학술대회 웹사이트 운영</span><span class="case-item__state">사례 정보 입력 예정</span></summary>
+                      <dl>
+                        <div><dt>PROJECT OVERVIEW</dt><dd>실제 프로젝트 개요 입력 예정</dd></div>
+                        <div><dt>MY ROLE</dt><dd>담당 업무와 기여 범위 확인 후 입력</dd></div>
+                        <div><dt>PROBLEM</dt><dd>요구사항 및 문제 상황 확인 후 입력</dd></div>
+                        <div><dt>SOLUTION</dt><dd>실제 해결 과정 확인 후 입력</dd></div>
+                        <div><dt>RESULT</dt><dd>확인 가능한 실제 결과 입력</dd></div>
+                        <div><dt>TECH STACK</dt><dd>실제 활용 기술 확인 후 입력</dd></div>
+                      </dl>
+                    </details>
+                    <details class="case-item">
+                      <summary><span class="case-item__number">CASE 02</span><span class="case-item__title">신규 페이지 제작 및 UI 개선</span><span class="case-item__state">사례 정보 입력 예정</span></summary>
+                      <dl>
+                        <div><dt>PROJECT OVERVIEW</dt><dd>실제 프로젝트 개요 입력 예정</dd></div>
+                        <div><dt>MY ROLE</dt><dd>담당 업무와 기여 범위 확인 후 입력</dd></div>
+                        <div><dt>PROBLEM</dt><dd>요구사항 및 문제 상황 확인 후 입력</dd></div>
+                        <div><dt>SOLUTION</dt><dd>실제 해결 과정 확인 후 입력</dd></div>
+                        <div><dt>RESULT</dt><dd>확인 가능한 실제 결과 입력</dd></div>
+                        <div><dt>TECH STACK</dt><dd>실제 활용 기술 확인 후 입력</dd></div>
+                      </dl>
+                    </details>
+                    <details class="case-item">
+                      <summary><span class="case-item__number">CASE 03</span><span class="case-item__title">서비스 기능 오류 대응 및 콘텐츠 검수</span><span class="case-item__state">사례 정보 입력 예정</span></summary>
+                      <dl>
+                        <div><dt>PROJECT OVERVIEW</dt><dd>실제 프로젝트 개요 입력 예정</dd></div>
+                        <div><dt>MY ROLE</dt><dd>담당 업무와 기여 범위 확인 후 입력</dd></div>
+                        <div><dt>PROBLEM</dt><dd>요구사항 및 문제 상황 확인 후 입력</dd></div>
+                        <div><dt>SOLUTION</dt><dd>실제 해결 과정 확인 후 입력</dd></div>
+                        <div><dt>RESULT</dt><dd>확인 가능한 실제 결과 입력</dd></div>
+                        <div><dt>TECH STACK</dt><dd>실제 활용 기술 확인 후 입력</dd></div>
+                      </dl>
+                    </details>
+                  </div>
+                </section>
+
+                <section class="experience__feedback" aria-labelledby="feedback-title">
+                  <div class="section-heading">
+                    <div>
+                      <p class="eyebrow">WORDS FROM CLIENTS</p>
+                      <h3 id="feedback-title">결과물 너머,<br><span>신뢰로 남은 경험.</span></h3>
+                    </div>
+                    <p class="section-heading__aside">실제 업무 과정에서 받은 피드백을 통해 업무에 대한 책임감과 신뢰를 기록합니다.</p>
+                  </div>
+                  <div class="feedback-list" data-feedback-list aria-live="polite">
+                    <p class="feedback-empty">공개가 허용된 실제 피드백을 확인한 뒤 추가합니다.</p>
+                  </div>
+                </section>
+              </div>
+            </details>
+          </article>
+
+          <article class="work-card reveal" role="listitem" data-category="publishing">
             <a class="work-card__cover work-card__cover--hm" href="https://reactshoppinghnm.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="H&amp;M Shopping 사이트 새 탭에서 열기">
               <img class="work-card__image" src="./img/h%26m.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">01 / SHOPPING APP</span><span class="work-card__wordmark">H&amp;M</span><span class="work-card__cover-note">REACT · SPA</span>
@@ -118,7 +248,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="web">
+          <article class="work-card reveal" role="listitem" data-category="publishing interaction">
             <a class="work-card__cover work-card__cover--magma" href="https://realmagma.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="MAGMA 사이트 새 탭에서 열기">
               <img class="work-card__image" src="./img/magma.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">02 / MOTION WEB</span><span class="work-card__wordmark">MAGMA</span><span class="work-card__cover-note">GSAP · INTERACTION</span>
@@ -135,7 +265,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="web design">
+          <article class="work-card reveal" role="listitem" data-category="interaction">
             <a class="work-card__cover work-card__cover--cappadocia" href="https://khlaw1np.dora.run/" target="_blank" rel="noopener noreferrer" aria-label="Explore Cappadocia 사이트 새 탭에서 열기">
               <img class="work-card__image" src="./img/dorarun.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">03 / 3D EXPERIENCE</span><span class="work-card__wordmark">EXPLORE<br>CAPPADOCIA</span><span class="work-card__cover-note">MADE WITH DORA</span>
@@ -151,7 +281,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="web responsive">
+          <article class="work-card reveal" role="listitem" data-category="publishing">
             <a class="work-card__cover work-card__cover--kylie" href="https://kyliecosmetics.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Kylie Cosmetics 사이트 새 탭에서 열기">
               <img class="work-card__image" src="./img/kyliecosmetics.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">04 / RESPONSIVE WEB</span><span class="work-card__wordmark">KYLIE<br>COSMETICS</span><span class="work-card__cover-note">LAYOUT · JQUERY</span>
@@ -168,7 +298,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="web design">
+          <article class="work-card reveal" role="listitem" data-category="publishing prototype">
             <a class="work-card__cover work-card__cover--psd" href="https://photoshopweb.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="PSD to Web 사이트 새 탭에서 열기">
               <img class="work-card__image" src="./img/psd_to_web.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">05 / DESIGN TO CODE</span><span class="work-card__wordmark">PSD<br>→ WEB</span><span class="work-card__cover-note">DESIGNED IN PHOTOSHOP</span>
@@ -184,7 +314,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="design">
+          <article class="work-card reveal" role="listitem" data-category="prototype">
             <a class="work-card__cover work-card__cover--tocobo" href="https://www.figma.com/proto/gzq7l2MsZFCaeAIm0MEFaQ/TOCOBO?node-id=34-213&amp;p=f&amp;t=mgTrXYRAdAOpye7F-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=1%3A3&amp;starting-point-node-id=34%3A213" target="_blank" rel="noopener noreferrer" aria-label="TOCOBO 프로토타입 새 탭에서 열기">
               <img class="work-card__image" src="./img/tocobo.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">06 / CLICK-THROUGH PROTOTYPE</span><span class="work-card__wordmark">TOCOBO</span><span class="work-card__cover-note">FIGMA · PAGE TRANSITIONS</span>
@@ -200,7 +330,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="web responsive design">
+          <article class="work-card reveal" role="listitem" data-category="publishing prototype">
             <a class="work-card__cover work-card__cover--fashion" href="https://figmaportfoliogogoring.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Fashion Style 사이트 새 탭에서 열기">
               <img class="work-card__image" src="./img/fashion%20style.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">07 / MOBILE UI</span><span class="work-card__wordmark">FASHION<br>STYLE</span><span class="work-card__cover-note">FIGMA TO WEB</span>
@@ -217,7 +347,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="web responsive">
+          <article class="work-card reveal" role="listitem" data-category="publishing">
             <a class="work-card__cover work-card__cover--sushi" href="https://responsivesushi.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Sushi 사이트 새 탭에서 열기">
               <img class="work-card__image" src="./img/sushis.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">08 / RESPONSIVE SITE</span><span class="work-card__wordmark">SUSHI</span><span class="work-card__cover-note">SEMANTIC · JAVASCRIPT</span>
@@ -234,7 +364,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="design">
+          <article class="work-card reveal" role="listitem" data-category="interaction">
             <a class="work-card__cover work-card__cover--spline" href="https://my.spline.design/untitled-63c60b07e6e1d5d659ef8afb73ab6e1f/" target="_blank" rel="noopener noreferrer" aria-label="Spline 인터랙션 새 탭에서 열기">
               <img class="work-card__image" src="./img/spline_bg.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">09 / INTERACTIVE 3D</span><span class="work-card__wordmark">SPLINE</span><span class="work-card__cover-note">KEYBOARD · MODELING</span>
@@ -250,7 +380,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="web">
+          <article class="work-card reveal" role="listitem" data-category="publishing interaction">
             <a class="work-card__cover work-card__cover--cyberfiction" href="https://cyberfiction1.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Cyberfiction 사이트 새 탭에서 열기">
               <img class="work-card__image" src="./img/cyberfiction.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">10 / SCROLL EXPERIENCE</span><span class="work-card__wordmark">CYBER<br>FICTION</span><span class="work-card__cover-note">GSAP · WEB</span>
@@ -267,7 +397,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="web">
+          <article class="work-card reveal" role="listitem" data-category="publishing">
             <a class="work-card__cover work-card__cover--hana" href="https://hanacardzzizone.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Hana Card 사이트 새 탭에서 열기">
               <img class="work-card__image" src="./img/hanacard.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">11 / ACCESSIBILITY</span><span class="work-card__wordmark">HANA<br>CARD</span><span class="work-card__cover-note">HTML · CSS · JQUERY</span>
@@ -284,7 +414,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="design">
+          <article class="work-card reveal" role="listitem" data-category="graphic">
             <a class="work-card__cover work-card__cover--maru" href="./img/maru.png" target="_blank" rel="noopener noreferrer" aria-label="마루는 강쥐 원본 이미지 새 탭에서 열기">
               <img class="work-card__image" src="./img/Illustrator_maru.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">12 / DIGITAL DRAWING</span><span class="work-card__wordmark">MARU</span><span class="work-card__cover-note">PEN TOOL · ILLUSTRATION</span>
@@ -300,7 +430,7 @@
             </div>
           </article>
 
-          <article class="work-card reveal" role="listitem" data-category="design">
+          <article class="work-card reveal" role="listitem" data-category="graphic">
             <a class="work-card__cover work-card__cover--aineko" href="./img/aineko.png" target="_blank" rel="noopener noreferrer" aria-label="아이네꼬 원본 이미지 새 탭에서 열기">
               <img class="work-card__image" src="./img/Illustrator_aineko.png" alt="" loading="lazy" decoding="async">
               <span class="work-card__cover-label">13 / DIGITAL DRAWING</span><span class="work-card__wordmark">AINEKO</span><span class="work-card__cover-note">PEN TOOL · ILLUSTRATION</span>
@@ -316,6 +446,9 @@
             </div>
           </article>
         </div>
+        <div class="work-archive-control">
+          <button class="button button--primary" type="button" data-projects-toggle aria-controls="project-list" aria-expanded="false">VIEW ALL PROJECTS <span aria-hidden="true">↓</span></button>
+        </div>
         <div class="work-preview" aria-hidden="true"><img src="" alt=""></div>
       </section>
 
@@ -323,8 +456,9 @@
         <div class="section-shell">
           <div class="skills__heading reveal">
             <div>
-              <p class="eyebrow">CAPABILITIES <span class="eyebrow__divider">/</span> 02</p>
-              <h2 id="skills-title">작업에 활용하는<br>기술과 도구.</h2>
+              <p class="eyebrow">CAPABILITIES <span class="eyebrow__divider">/</span> 03</p>
+              <h2 id="skills-title">기술을 넘어,<br>운영까지 고려한 구현.</h2>
+              <p class="skills__intro">기술과 도구를 바탕으로 사용성과 유지보수성, 실제 서비스 환경을 함께 고려합니다.</p>
             </div>
             <div class="skills__controls">
               <div class="skills-toggle" data-toggle-box role="group" aria-label="기술 및 도구 목록 선택">
@@ -363,6 +497,16 @@
 
     </main>
 
+    <dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-dialog-title">
+      <div class="feedback-dialog__panel">
+        <div class="feedback-dialog__header">
+          <div><p class="eyebrow">WORDS FROM CLIENTS</p><h2 id="feedback-dialog-title">메일 원본</h2></div>
+          <button class="feedback-dialog__close" type="button" data-feedback-close aria-label="메일 원본 모달 닫기">닫기 <span aria-hidden="true">×</span></button>
+        </div>
+        <img class="feedback-dialog__image" data-feedback-image alt="개인정보가 마스킹된 고객사 피드백 메일 캡처">
+      </div>
+    </dialog>
+
     <footer class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact__marquee" aria-hidden="true">
         <div class="contact__marquee-track">
@@ -371,10 +515,10 @@
         </div>
       </div>
       <div class="section-shell contact__inner">
-        <span class="contact__watermark" aria-hidden="true">03</span>
+        <span class="contact__watermark" aria-hidden="true">04</span>
         <div class="contact__grid">
           <div class="contact__cta reveal">
-            <p class="eyebrow">NEXT CHAPTER <span class="eyebrow__divider">/</span> 03 — CONTACT</p>
+            <p class="eyebrow">NEXT CHAPTER <span class="eyebrow__divider">/</span> 04 — CONTACT</p>
             <h2 id="contact-title">좋은 웹 경험을<br><span>함께 만들어봐요.</span></h2>
             <div class="contact__action">
               <p class="contact__note">작업이나 협업 제안은 이메일로 보내주세요.</p>
@@ -389,6 +533,7 @@
           </div>
           <nav class="contact__nav" aria-label="푸터 메뉴">
             <p class="contact__nav-label">EXPLORE</p>
+            <a href="#experience"><span>실무 경험</span><span aria-hidden="true">↗</span></a>
             <a href="#work"><span>프로젝트</span><span aria-hidden="true">↗</span></a>
             <a href="#skills"><span>역량</span><span aria-hidden="true">↗</span></a>
           </nav>
@@ -401,6 +546,57 @@
       </div>
     </footer>
 
+    <div
+      class="portfolio-wa"
+      data-portfolio-wa
+      data-visible="false"
+      data-chat-state="closed"
+      data-reveal-after="120"
+      data-phone="821092367560"
+      data-message="안녕하세요. 웹 퍼블리싱 또는 협업 관련 문의드립니다."
+    >
+      <section
+        class="portfolio-wa__panel"
+        id="portfolio-wa-panel"
+        role="dialog"
+        aria-labelledby="portfolio-wa-title"
+        aria-hidden="true"
+      >
+        <header class="portfolio-wa__header">
+          <div>
+            <p class="portfolio-wa__eyebrow">WHATSAPP · CONTACT</p>
+            <h2 id="portfolio-wa-title">상담 문의</h2>
+          </div>
+          <button class="portfolio-wa__close" type="button" data-wa-close aria-label="상담창 닫기">×</button>
+        </header>
+        <div class="portfolio-wa__body">
+          <div class="portfolio-wa__bubble">
+            안녕하세요! 웹 퍼블리싱이나 협업 관련 문의를 WhatsApp으로 남겨주세요.
+          </div>
+          <p class="portfolio-wa__note">상담 메시지는 WhatsApp 앱에서 전송됩니다.</p>
+          <a class="portfolio-wa__start" data-wa-start role="link" aria-disabled="true" tabindex="-1">
+            WhatsApp 상담 시작
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p class="portfolio-wa__setup" data-wa-setup>상담 링크 설정 후 이용할 수 있습니다.</p>
+        </div>
+      </section>
+      <button
+        class="portfolio-wa__toggle"
+        type="button"
+        data-wa-toggle
+        aria-controls="portfolio-wa-panel"
+        aria-expanded="false"
+        aria-label="WhatsApp 상담창 열기"
+      >
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 3.25a12.4 12.4 0 0 0-10.6 18.84L3.8 28.2l6.25-1.64A12.4 12.4 0 1 0 16 3.25Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+          <path d="M12.03 9.47c-.32-.72-.66-.74-.97-.75h-.83c-.29 0-.75.1-1.14.53-.4.43-1.5 1.46-1.5 3.55s1.54 4.12 1.76 4.4c.21.29 2.96 4.74 7.32 6.46 3.62 1.42 4.36 1.13 5.15 1.06.79-.07 2.54-1.03 2.9-2.04.36-1.01.36-1.87.25-2.05-.11-.18-.39-.29-.83-.5-.43-.22-2.54-1.26-2.94-1.4-.39-.15-.68-.22-.97.21-.29.43-1.1 1.4-1.35 1.69-.25.29-.5.32-.93.11-.43-.22-1.82-.68-3.47-2.15-1.28-1.14-2.15-2.54-2.4-2.97-.25-.43-.03-.66.18-.88.19-.19.43-.5.64-.75.22-.25.29-.43.43-.72.14-.29.07-.54-.04-.75-.11-.22-.94-2.33-1.31-3.18Z" fill="currentColor"/>
+        </svg>
+        <span class="visually-hidden">WhatsApp 상담창 열기</span>
+      </button>
+    </div>
+
     <button class="back-to-top" type="button" aria-label="페이지 맨 위로 이동" aria-hidden="true" tabindex="-1">
       <span aria-hidden="true">↑</span>
       <span class="back-to-top__label" aria-hidden="true">TOP</span>
@@ -408,7 +604,7 @@
     <div class="scroll-index" aria-hidden="true">
       <span class="scroll-index__current" data-current-section>01</span>
       <span class="scroll-index__separator">/</span>
-      <span>03</span>
+      <span>04</span>
     </div>
   </body>
 </html>
