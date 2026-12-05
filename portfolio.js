@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const projects=[{"title": "Hana Card", "category": ["publishing"], "kind": "ACCESSIBLE WEB", "description": "웹 접근성을 중심에 두고 HTML, CSS, jQuery로 구성한 프로젝트입니다.", "tags": ["Accessibility", "HTML", "CSS", "jQuery"], "image": "./img/hanacard.png", "links": [{"label": "사이트 보기", "href": "https://hanacardzzizone.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C"}]}, {"title": "Kylie Cosmetics", "category": ["publishing"], "kind": "RESPONSIVE SITE", "description": "화면 크기에 맞춘 레이아웃과 jQuery를 활용한 개선 작업입니다.", "tags": ["Responsive", "HTML", "CSS", "jQuery"], "image": "./img/kyliecosmetics.png", "links": [{"label": "사이트 보기", "href": "https://kyliecosmetics.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/Kylie-Cosmetics"}]}, {"title": "MAGMA", "category": ["publishing", "interaction"], "kind": "INTERACTIVE WEB", "description": "HTML, CSS, JavaScript와 GSAP를 활용한 인터랙티브 웹 작업입니다.", "tags": ["HTML", "CSS", "JavaScript", "GSAP"], "image": "./img/magma.png", "links": [{"label": "사이트 보기", "href": "https://realmagma.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/Magma"}]}, {"title": "Sushi", "category": ["publishing"], "kind": "RESPONSIVE WEB", "description": "시맨틱 마크업과 JavaScript를 적용한 반응형 웹 프로젝트입니다.", "tags": ["HTML", "CSS", "JavaScript", "Responsive"], "image": "./img/sushis.png", "links": [{"label": "사이트 보기", "href": "https://responsivesushi.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/sushi"}]}, {"title": "H&M Shopping", "category": ["publishing"], "kind": "WEB APPLICATION", "description": "React와 Node.js, JSX를 사용해 구성한 SPA 쇼핑 프로젝트입니다.", "tags": ["React", "Node.js", "JSX", "SPA"], "image": "./img/h%26m.png", "links": [{"label": "사이트 보기", "href": "https://reactshoppinghnm.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/HM-ojscbcpf"}]}, {"title": "Cyberfiction", "category": ["publishing", "interaction"], "kind": "MOTION WEB", "description": "HTML, CSS, JavaScript와 GSAP를 활용한 스크롤 중심 웹 작업입니다.", "tags": ["HTML", "CSS", "JavaScript", "GSAP"], "image": "./img/cyberfiction.png", "links": [{"label": "사이트 보기", "href": "https://cyberfiction1.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/Cyberfiction"}]}, {"title": "Fashion Style", "category": ["publishing", "prototype"], "kind": "MOBILE UI · PUBLISHING", "description": "모바일 UI/UX를 살펴보기 위해 Figma 시안을 웹사이트로 구현했습니다.", "tags": ["Figma", "Responsive", "HTML", "CSS"], "image": "./img/fashion%20style.png", "links": [{"label": "사이트 보기", "href": "https://figmaportfoliogogoring.netlify.app/"}, {"label": "프로토타입", "href": "https://www.figma.com/proto/bmdcqRuPlT0EUCLwa5w1Uw/"}]}, {"title": "PSD to Web", "category": ["publishing", "prototype"], "kind": "DESIGN · PUBLISHING", "description": "직접 디자인한 Photoshop 시안을 웹사이트로 구현한 작업입니다.", "tags": ["Photoshop", "HTML", "CSS"], "image": "./img/psd_to_web.png", "links": [{"label": "사이트 보기", "href": "https://photoshopweb.netlify.app/"}]}, {"title": "Explore Cappadocia", "category": ["interaction"], "kind": "NO-CODE · 3D WEB", "description": "Dora를 이용해 3D 애니메이션을 적용한 여행 테마 웹사이트를 만들었습니다.", "tags": ["Dora", "3D", "Animation"], "image": "./img/dorarun.png", "links": [{"label": "사이트 보기", "href": "https://khlaw1np.dora.run/"}]}, {"title": "TOCOBO", "category": ["prototype"], "kind": "UI PROTOTYPE", "description": "페이지 전환 효과를 적용하고 여러 기기에서 확인할 수 있도록 만든 Figma 프로토타입입니다.", "tags": ["Figma", "Prototype", "UI"], "image": "./img/tocobo.png", "links": [{"label": "프로토타입 보기", "href": "https://www.figma.com/proto/gzq7l2MsZFCaeAIm0MEFaQ/TOCOBO?node-id=34-213&p=f&t=mgTrXYRAdAOpye7F-1&scaling=scale-down&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=34%3A213"}]}, {"title": "Spline Keyboard", "category": ["interaction"], "kind": "3D INTERACTION", "description": "화면 키패드 클릭이나 숫자·Enter 키 입력으로 작동하는 3D 모델을 구현했습니다.", "tags": ["Spline", "3D", "Interaction"], "image": "./img/spline_bg.png", "links": [{"label": "인터랙션 보기", "href": "https://my.spline.design/untitled-63c60b07e6e1d5d659ef8afb73ab6e1f/"}]}, {"title": "마루는 강쥐", "category": ["graphic"], "kind": "ILLUSTRATION STUDY", "description": "펜툴로 곡선을 다듬으며 세밀한 디지털 드로잉 표현을 연습했습니다.", "tags": ["Illustrator", "Pen Tool", "Digital Drawing"], "image": "./img/Illustrator_maru.png", "links": [{"label": "원본 이미지 보기", "href": "./img/maru.png"}]}, {"title": "와와일공구 아이네꼬", "category": ["graphic"], "kind": "ILLUSTRATION STUDY", "description": "펜툴을 활용해 곡선을 조절하고 디지털 드로잉의 디테일을 연습했습니다.", "tags": ["Illustrator", "Pen Tool", "Digital Drawing"], "image": "./img/Illustrator_aineko.png", "links": [{"label": "원본 이미지 보기", "href": "./img/aineko.png"}]}];
+const projects=[{"title": "Hana Card", "category": ["publishing"], "kind": "ACCESSIBLE WEB", "description": "웹 접근성을 중심에 두고 HTML, CSS, jQuery로 구성한 프로젝트입니다.", "tags": ["Accessibility", "HTML", "CSS", "jQuery"], "image": "./img/hanacard.png", "links": [{"label": "사이트 보기", "href": "https://hanacardzzizone.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/%ED%95%98%EB%82%98%EC%B9%B4%EB%93%9C"}]}, {"title": "Kylie Cosmetics", "category": ["publishing"], "kind": "RESPONSIVE SITE", "description": "화면 크기에 맞춘 레이아웃과 jQuery를 활용한 개선 작업입니다.", "tags": ["Responsive", "HTML", "CSS", "jQuery"], "image": "./img/kyliecosmetics.png", "links": [{"label": "사이트 보기", "href": "https://kyliecosmetics.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/Kylie-Cosmetics"}]}, {"title": "MAGMA", "category": ["publishing", "interaction"], "kind": "INTERACTIVE WEB", "description": "HTML, CSS, JavaScript와 GSAP를 활용한 인터랙티브 웹 작업입니다.", "tags": ["HTML", "CSS", "JavaScript", "GSAP"], "image": "./img/magma.png", "links": [{"label": "사이트 보기", "href": "https://realmagma.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/Magma"}]}, {"title": "Sushi", "category": ["publishing"], "kind": "RESPONSIVE WEB", "description": "시맨틱 마크업과 JavaScript를 적용한 반응형 웹 프로젝트입니다.", "tags": ["HTML", "CSS", "JavaScript", "Responsive"], "image": "./img/sushis.png", "links": [{"label": "사이트 보기", "href": "https://responsivesushi.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/sushi"}]}, {"title": "H&M Shopping", "category": ["publishing"], "kind": "WEB APPLICATION", "description": "React와 Node.js, JSX를 사용해 구성한 SPA 쇼핑 프로젝트입니다.", "tags": ["React", "Node.js", "JSX", "SPA"], "image": "./img/h%26m.png", "links": [{"label": "사이트 보기", "href": "https://reactshoppinghnm.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/HM-ojscbcpf"}]}, {"title": "Cyberfiction", "category": ["publishing", "interaction"], "kind": "MOTION WEB", "description": "HTML, CSS, JavaScript와 GSAP를 활용한 스크롤 중심 웹 작업입니다.", "tags": ["HTML", "CSS", "JavaScript", "GSAP"], "image": "./img/cyberfiction.png", "links": [{"label": "사이트 보기", "href": "https://cyberfiction1.netlify.app/"}, {"label": "코드 리뷰", "href": "https://velog.io/@nanaportfolio/Cyberfiction"}]}, {"title": "Fashion Style", "category": ["publishing", "prototype"], "kind": "MOBILE UI · PUBLISHING", "description": "모바일 UI/UX를 살펴보기 위해 Figma 시안을 웹사이트로 구현했습니다.", "tags": ["Figma", "Responsive", "HTML", "CSS"], "image": "./img/fashion%20style.png", "links": [{"label": "사이트 보기", "href": "https://figmaportfoliogogoring.netlify.app/"}, {"label": "프로토타입", "href": "https://www.figma.com/proto/bmdcqRuPlT0EUCLwa5w1Uw/"}]}, {"title": "PSD to Web", "category": ["publishing", "prototype"], "kind": "DESIGN · PUBLISHING", "description": "직접 디자인한 Photoshop 시안을 웹사이트로 구현한 작업입니다.", "tags": ["Photoshop", "HTML", "CSS"], "image": "./img/psd_to_web.png", "links": [{"label": "사이트 보기", "href": "https://photoshopweb.netlify.app/"}]}, {"title": "Explore Cappadocia", "category": ["interaction", "prototype"], "kind": "NO-CODE · 3D WEB", "description": "Dora를 이용해 3D 애니메이션을 적용한 여행 테마 웹사이트를 만들었습니다.", "tags": ["Dora", "3D", "Animation"], "image": "./img/dorarun.png", "links": [{"label": "사이트 보기", "href": "https://khlaw1np.dora.run/"}]}, {"title": "TOCOBO", "category": ["prototype"], "kind": "UI PROTOTYPE", "description": "페이지 전환 효과를 적용하고 여러 기기에서 확인할 수 있도록 만든 Figma 프로토타입입니다.", "tags": ["Figma", "Prototype", "UI"], "image": "./img/tocobo.png", "links": [{"label": "프로토타입 보기", "href": "https://www.figma.com/proto/gzq7l2MsZFCaeAIm0MEFaQ/TOCOBO?node-id=34-213&p=f&t=mgTrXYRAdAOpye7F-1&scaling=scale-down&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=34%3A213"}]}, {"title": "Spline Keyboard", "category": ["interaction"], "kind": "3D INTERACTION", "description": "화면 키패드 클릭이나 숫자·Enter 키 입력으로 작동하는 3D 모델을 구현했습니다.", "tags": ["Spline", "3D", "Interaction"], "image": "./img/spline_bg.png", "links": [{"label": "인터랙션 보기", "href": "https://my.spline.design/untitled-63c60b07e6e1d5d659ef8afb73ab6e1f/"}]}, {"title": "마루는 강쥐", "category": ["graphic"], "kind": "ILLUSTRATION STUDY", "description": "펜툴로 곡선을 다듬으며 세밀한 디지털 드로잉 표현을 연습했습니다.", "tags": ["Illustrator", "Pen Tool", "Digital Drawing"], "image": "./img/Illustrator_maru.png", "links": [{"label": "원본 이미지 보기", "href": "./img/maru.png"}]}, {"title": "와와일공구 아이네꼬", "category": ["graphic"], "kind": "ILLUSTRATION STUDY", "description": "펜툴을 활용해 곡선을 조절하고 디지털 드로잉의 디테일을 연습했습니다.", "tags": ["Illustrator", "Pen Tool", "Digital Drawing"], "image": "./img/Illustrator_aineko.png", "links": [{"label": "원본 이미지 보기", "href": "./img/aineko.png"}]}];
 document.documentElement.classList.add('js');
 const palette=['#282624','#514c45','#827a6f','#b2a99d','#ded8cf','#f2eee8'];
 const mosaic=document.getElementById('mosaic');
@@ -98,13 +98,13 @@ document.querySelectorAll('a[data-open-view]').forEach(a=>a.addEventListener('cl
 window.addEventListener('hashchange',()=>openHashView(location.hash,true));
 const skillButtons=[...document.querySelectorAll('[data-skill-toggle]')];function setSkills(group){skillButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skillToggle===group)));document.querySelectorAll('[data-skill-group]').forEach(el=>{el.hidden=el.dataset.skillGroup!==group;});}skillButtons.forEach(b=>b.addEventListener('click',()=>setSkills(b.dataset.skillToggle)));setSkills('skills');
 // Original images are optional until the source img/ folder is supplied. Keep visible text plates on failure.
-const availableImages=new Set();const imageStatus=new Map();
-function probeImage(src){if(!imageStatus.has(src)){imageStatus.set(src,new Promise(resolve=>{const img=new Image();img.onload=()=>{availableImages.add(src);resolve(true)};img.onerror=()=>resolve(false);img.src=src;}));}return imageStatus.get(src);}
+const availableImages=new Set();const imageStatus=new Map();const imageDimensions=new Map();
+function probeImage(src){if(!imageStatus.has(src)){imageStatus.set(src,new Promise(resolve=>{const img=new Image();img.onload=()=>{availableImages.add(src);imageDimensions.set(src,{width:img.naturalWidth,height:img.naturalHeight});resolve(true)};img.onerror=()=>resolve(false);img.src=src;}));}return imageStatus.get(src);}
 setView('work','publishing');
 openHashView(location.hash,true);
 const projectImageTasks=[];document.querySelectorAll('img[data-src]').forEach(img=>{const task=probeImage(img.dataset.src).then(ok=>{if(!ok)return;img.src=img.dataset.src;img.hidden=false;img.closest('.project-art')?.classList.add('has-image');});if(img.closest('.project-art'))projectImageTasks.push(task);});
 Promise.all(projectImageTasks).then(updateArchiveNote);
-document.querySelectorAll('a[data-local-image]').forEach(a=>{probeImage(a.getAttribute('href')).then(ok=>{if(ok){a.hidden=false;const note=a.parentElement.querySelector('[data-missing-local]');if(note)note.hidden=true;}})});
+document.querySelectorAll('a[data-local-image]:not([data-graphic-viewer])').forEach(a=>{probeImage(a.getAttribute('href')).then(ok=>{if(ok){a.hidden=false;const note=a.parentElement.querySelector('[data-missing-local]');if(note)note.hidden=true;}})});
 const dialog=document.getElementById('project-dialog');let lastButton,dialogVersion=0;const field=id=>document.getElementById(id);
 // V13: the modal's preview opens the original project destination, not a review.
 function openProject(button){
@@ -117,6 +117,13 @@ function openProject(button){
   field('dialog-description').textContent=p.description;
   field('dialog-tags').replaceChildren(...p.tags.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
   const art=field('dialog-art');
+  art.hidden=p.category.includes('graphic');
+  if(p.category.includes('graphic')){
+    renderGraphicProject(p,version);
+    dialog.showModal();field('close-dialog').focus();
+    dialog.querySelector('.dialog-body').scrollTop=0;
+    return;
+  }
   const primary=p.links.find(l=>/^(사이트 보기|프로토타입(?: 보기)?|인터랙션 보기|원본 이미지 보기)$/.test(l.label));
   const local=primary?.href.startsWith('./img/');
   let previewImage=null;
@@ -161,12 +168,57 @@ const processCatalog={"PSD to Web":{"intro":"디자인을 코드로 옮기기 �
 const processSection=field('dialog-process'), processGrid=field('process-grid');
 const processViewer=field('process-viewer'), processStage=field('process-viewer-stage'), processImage=field('process-viewer-image');
 const zoomSteps=[0.5,0.75,1,1.25,1.5,2,2.5,3];
-let processProject='', processFiles=[], processIndex=0, processZoom=1, processFitMode='width', processTrigger=null;
-function renderProcess(p){
-  const group=processCatalog[p.title];
+let processProject='', processFiles=[], processIndex=0, processZoom=1, processFitMode='width', processTrigger=null, processIsGraphic=false;
+// Graphic artwork shares the original design-process viewer. Only include existing files.
+const graphicGroups=new Map();
+function getGraphicGroup(p){
+  if(!graphicGroups.has(p.title)){
+    const original=p.links.find(l=>l.href.startsWith('./img/'));
+    const candidates=original?[{title:'Original Artwork',description:'원본 일러스트레이션',src:original.href}]:[];
+    graphicGroups.set(p.title,Promise.all(candidates.map(async item=>{
+      if(!await probeImage(item.src))return null;
+      return {...item,...imageDimensions.get(item.src)};
+    })).then(files=>({graphic:true,intro:'원본 일러스트레이션을 선택하면 확대하거나 전체 화면에 맞춰 살펴볼 수 있습니다.',files:files.filter(Boolean)})));
+  }
+  return graphicGroups.get(p.title);
+}
+function connectGraphicViewer(link,p,group){
+  link.href=group.files[0].src;
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    openProcessViewer(p.title,group.files,0,link,true);
+  });
+}
+function renderGraphicProject(p,version){
+  const art=field('dialog-art'),links=field('dialog-links');
+  art.replaceChildren();links.replaceChildren();renderProcess(p,null);
+  const note=document.createElement('span');note.className='asset-note';note.textContent='원본 이미지 확인 중';links.append(note);
+  getGraphicGroup(p).then(group=>{
+    if(version!==dialogVersion||!dialog.open)return;
+    if(!group.files.length){note.textContent='원본 이미지 파일 필요';return;}
+    links.replaceChildren();
+    renderProcess(p,group);
+  });
+}
+document.querySelectorAll('[data-graphic-viewer]').forEach(link=>{
+  const p=projects[Number(link.dataset.graphicViewer)];
+  if(!p?.category.includes('graphic'))return;
+  getGraphicGroup(p).then(group=>{
+    if(!group.files.length)return;
+    connectGraphicViewer(link,p,group);link.hidden=false;
+    const note=link.parentElement.querySelector('[data-missing-local]');if(note)note.hidden=true;
+  });
+});
+function renderProcess(p,group=processCatalog[p.title]){
   processSection.hidden=!group;
   processGrid.replaceChildren();
   if(!group)return;
+  const graphic=Boolean(group.graphic);
+  field('process-heading-label').textContent=graphic?'GRAPHIC DESIGN / ARTWORK':'DESIGN DEVELOPMENT / PROCESS';
+  const heading=document.createElement('em');heading.textContent=graphic?'artwork.':'process.';
+  field('dialog-process-title').replaceChildren(graphic?'Graphic ':'Design ',heading);
   field('process-count').textContent=`${String(group.files.length).padStart(2,'0')} FILES`;
   field('process-intro').textContent=group.intro;
   group.files.forEach((item,i)=>{
@@ -178,7 +230,7 @@ function renderProcess(p){
     const title=document.createElement('span');title.className='process-card-title';title.textContent=item.title;
     const desc=document.createElement('span');desc.className='process-card-description';desc.textContent=item.description;
     info.append(title,desc);button.append(thumb,info);processGrid.append(button);
-    button.addEventListener('click',()=>openProcessViewer(p.title,group.files,i,button));
+    button.addEventListener('click',()=>openProcessViewer(p.title,group.files,i,button,graphic));
   });
 }
 function processBaseWidth(item){
@@ -206,7 +258,7 @@ function showProcessImage(i){
   if(i<0||i>=processFiles.length)return;
   processIndex=i;processZoom=1;processFitMode='width';
   const item=processFiles[i];
-  field('process-viewer-project').textContent=`${processProject} / DESIGN PROCESS`;
+  field('process-viewer-project').textContent=`${processProject} / ${processIsGraphic?'GRAPHIC DESIGN':'DESIGN PROCESS'}`;
   field('process-viewer-title').textContent=item.title;
   field('process-viewer-caption').textContent=item.description;
   field('process-position').textContent=`${String(i+1).padStart(2,'0')} / ${String(processFiles.length).padStart(2,'0')}`;
@@ -215,8 +267,9 @@ function showProcessImage(i){
   processImage.src=item.src;
   sizeProcessImage(true);
 }
-function openProcessViewer(title,files,index,trigger){
-  processProject=title;processFiles=files;processTrigger=trigger;
+function openProcessViewer(title,files,index,trigger,graphic=false){
+  if(!files.length||processViewer.open)return;
+  processProject=title;processFiles=files;processTrigger=trigger;processIsGraphic=graphic;
   processViewer.showModal();showProcessImage(index);field('process-viewer-close').focus({preventScroll:true});
 }
 function changeProcessZoom(direction){
@@ -238,7 +291,7 @@ processViewer.addEventListener('keydown',event=>{
   else if(event.key==='+'||event.key==='='){event.preventDefault();changeProcessZoom(1);}
   else if(event.key==='-'){event.preventDefault();changeProcessZoom(-1);}
 });
-processViewer.addEventListener('close',()=>{processImage.removeAttribute('src');if(dialog.open)processTrigger?.focus({preventScroll:true});processTrigger=null;});
+processViewer.addEventListener('close',()=>{processImage.removeAttribute('src');if(processTrigger?.isConnected&&(!processTrigger.closest('dialog')||dialog.open))processTrigger.focus({preventScroll:true});processTrigger=null;});
 window.addEventListener('resize',()=>{if(processViewer.open)sizeProcessImage();},{passive:true});
 dialog.addEventListener('close',()=>{if(processViewer.open)processViewer.close();});
 
