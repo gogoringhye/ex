@@ -739,3 +739,29 @@ body:has(#process-viewer[open]){overflow:hidden}
 .process-key-hint{font-family:var(--mono);white-space:nowrap}
 @media(max-width:540px){.process-thumb{height:154px;padding:8px}.process-card-info{padding:9px;gap:5px}.process-card-title{font-size:18px}.process-card-description{font-size:11px}.process-expand{font-size:8px;bottom:5px;right:5px}.process-count{font-size:9px}#process-viewer{width:calc(100% - 12px);height:calc(100% - 12px);height:calc(100dvh - 12px)}.process-viewer-head{padding:10px 12px}.process-viewer-tools{padding:7px 10px;gap:7px}.process-viewer-tools button{min-width:40px;min-height:40px;padding:5px 7px;font-size:11px}#process-position,#process-zoom-value{min-width:49px}.process-viewer-footer{padding:8px 12px}.process-key-hint{display:none}}
 @media(prefers-reduced-motion:reduce){.process-thumb img{transition:none}}
+
+
+/* V20 / Reserve space for the Netlify badge, including mobile safe areas. */
+:root{--floating-bottom:70px;--floating-chat-gap:66px}
+.floating-tools{bottom:calc(var(--floating-bottom) + env(safe-area-inset-bottom))}
+.wa-chat{
+  bottom:calc(var(--floating-bottom) + var(--floating-chat-gap) + env(safe-area-inset-bottom));
+  height:min(510px,calc(100vh - var(--floating-bottom) - var(--floating-chat-gap) - 16px));
+  height:min(510px,calc(100dvh - var(--floating-bottom) - var(--floating-chat-gap) - env(safe-area-inset-bottom) - env(safe-area-inset-top) - 16px));
+}
+@media(max-width:600px){:root{--floating-bottom:64px;--floating-chat-gap:60px}}
+@media(max-height:420px){
+  .wa-chat{
+    bottom:calc(var(--floating-bottom) + env(safe-area-inset-bottom));
+    right:calc(80px + env(safe-area-inset-right));
+    height:min(510px,calc(100vh - var(--floating-bottom) - 12px));
+    height:min(510px,calc(100dvh - var(--floating-bottom) - env(safe-area-inset-bottom) - env(safe-area-inset-top) - 12px));
+    width:min(370px,calc(100vw - 96px - env(safe-area-inset-right) - env(safe-area-inset-left)));
+  }
+}
+
+/* Expose the graphic-only viewer entry on the otherwise compact archive cards. */
+#category-graphic .projects .project .project-links{display:flex;padding:0 0 12px}
+
+/* V21 / A single original artwork fills the existing process grid. */
+.process-grid > .process-card:only-child{grid-column:1/-1}
